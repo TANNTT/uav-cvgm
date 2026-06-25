@@ -1,0 +1,30 @@
+{
+  "method": "full_finetune",
+  "epochs": 1944,
+  "n_val": 400,
+  "trainable_params": "9.5M (100%)",
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.12916828925359436,
+      "map5095": 0.05031844169217157,
+      "precision": 0.2914912125173942,
+      "recall": 0.17153721069811956,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.3627524872849172,
+      "map5095": 0.21162225690549258,
+      "precision": 0.5917790328889001,
+      "recall": 0.35305658263589385,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024
+    }
+  }
+}

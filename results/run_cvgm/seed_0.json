@@ -1,0 +1,114 @@
+{
+  "method": "CVGM",
+  "protocol": "cvgm_v2",
+  "cvgm_config": {
+    "warm_start_source": true,
+    "inner_use_custom_trainer": false,
+    "final_use_custom_trainer": false,
+    "inner_tune_loss_params": false,
+    "apply_clahe_at_eval": false
+  },
+  "best_config": {
+    "mosaic": 0.92,
+    "mixup": 0.076,
+    "flipud": 0.16,
+    "fliplr": 0.5,
+    "hsv_h": 0.023,
+    "hsv_s": 0.7719999999999999,
+    "hsv_v": 0.47200000000000003,
+    "lr": 0.0014454397707459282,
+    "k": 0.75,
+    "tau_min": 0.1,
+    "tau_base": 0.5,
+    "eta": 0.5,
+    "alpha": 0.3,
+    "beta": 0.7,
+    "gamma": 1.5,
+    "lambda_tfl": 0.5,
+    "clahe_clip": 2.0,
+    "mc_dropout_p": 0.1
+  },
+  "best_v_val": 0.6538948199694503,
+  "delta_scale": 0.44011764455099517,
+  "n_inner_runs": 10,
+  "inner_epochs_total": 120,
+  "final_source_epochs": 100,
+  "final_source_map50": 0.0,
+  "history": [
+    {
+      "meta_epoch": 1,
+      "probe_v": 0.6538948199694503,
+      "v_best": 0.6538948199694503,
+      "grad_norm": 1.411452815441893
+    },
+    {
+      "meta_epoch": 2,
+      "probe_v": 0.6947347837135316,
+      "v_best": 0.6538948199694503,
+      "grad_norm": 0.035853070281433794
+    },
+    {
+      "meta_epoch": 3,
+      "probe_v": 0.6678966605996375,
+      "v_best": 0.6538948199694503,
+      "grad_norm": 1.2711491133483719
+    },
+    {
+      "meta_epoch": 4,
+      "probe_v": 0.6650678340288771,
+      "v_best": 0.6538948199694503,
+      "grad_norm": 0.7526429201211531
+    },
+    {
+      "meta_epoch": 5,
+      "probe_v": 0.6554128222902202,
+      "v_best": 0.6538948199694503,
+      "grad_norm": 0.7133060022609988
+    }
+  ],
+  "trainable_params": "~10 hyperparameters",
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.32050354316979834,
+      "map5095": 0.1410526485981615,
+      "precision": 0.4318288487807019,
+      "recall": 0.41047507545169853,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 0,
+      "per_class_map50": {
+        "pedestrian": 0.03950966470627811,
+        "bicycle": 0.0003473897335447469,
+        "motorcycle": 0.06358711872265208,
+        "car": 0.2341518684538085,
+        "van": 0.10844963660474241,
+        "truck": 0.21977701678025952,
+        "bus": 0.382258674225482,
+        "tricycle": 0.08033981955852461
+      }
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.6731703474332376,
+      "map5095": 0.3280720097700075,
+      "precision": 0.6852876099120958,
+      "recall": 0.6254812534423012,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 0,
+      "per_class_map50": {
+        "pedestrian": 0.3280720097700075,
+        "bicycle": 0.3280720097700075,
+        "motorcycle": 0.12932108281910845,
+        "car": 0.5268229367209066,
+        "van": 0.3280720097700075,
+        "truck": 0.3280720097700075,
+        "bus": 0.3280720097700075,
+        "tricycle": 0.3280720097700075
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "method": "bn_recalibration",
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.2075287136316954,
+      "map5095": 0.09215814793705424,
+      "precision": 0.29805770409262844,
+      "recall": 0.25636210026366657,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.5905024164197639,
+      "map5095": 0.2821055060871335,
+      "precision": 0.6463896905748783,
+      "recall": 0.5552438137022586,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024
+    }
+  }
+}

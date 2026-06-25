@@ -1,0 +1,83 @@
+# Unified experimental protocol for all baselines (E1–E7) and CVGM.
+# Every method uses the same settings so comparisons are fair under a fixed budget.
+#
+# Tuned for this machine: 2x NVIDIA RTX 4090 (24 GB), driver 570.211 / CUDA 12.8.
+
+seeds: [0, 42, 2024]          # applied consistently to every configuration
+
+hardware:
+  gpu_name: "2x NVIDIA RTX 4090 (24GB)"
+  train_devices: [0, 1]        # multi-GPU (DDP) for all TRAINING jobs
+  eval_device: 0               # single GPU for validation (Ultralytics val is single-device)
+
+# ---------------------------------------------------------------------------
+# Shared training knobs (apply to source training + every inner/fine-tune run).
+# Batch is the GLOBAL batch across both GPUs (16 per GPU at batch=32).
+# ---------------------------------------------------------------------------
+training:
+  imgsz: 960                   # high-res for tiny UAV objects (biggest mAP lever); 1280 for max quality
+  batch: 16                    # 8/GPU on 2x 4090 at 960px; keep divisible by #GPUs
+  workers: 8                   # per-process dataloader workers (x2 DDP ranks = 16 < 20 cores)
+  cache: false                 # 31GB RAM + DDP doubles cache -> OOM risk; keep disk reads (HDD ~150MB/s)
+  amp: true                    # mixed precision (4090 Tensor Cores)
+  patience: 0                  # 0 = no early stop (fixed-budget runs); set >0 for source if desired
+  close_mosaic: 10             # disable mosaic for the last N epochs (better convergence)
+  eval_batch: 32               # validation batch (single GPU, no backprop) at 960px
+  optimizer: "auto"            # source baseline; MuSGD is used inside the CVGM inner loop
+
+# ---------------------------------------------------------------------------
+# Compute-budget matching.
+# 1 "budget unit" = gradient-update steps of one inner-loop epoch over the
+# source training set used inside Algorithm 2. All compute-bounded baselines
+# (E3 full-finetune, E5 random search, E6 bayesian opt) and CVGM must consume
+# the same total number of units.
+# CVGM uses an SPSA hypergradient = 2 inner runs per meta-epoch, so its total
+# inner-loop epochs = 2 * meta_epochs * inner_epochs.
+# ---------------------------------------------------------------------------
+budget:
+  meta_epochs: 5               # E_meta (CVGM outer loop, Algorithm 1)
+  inner_epochs: 12             # E_inner per meta-epoch (Algorithm 2)
+  total_units: 60              # meta_epochs * inner_epochs (informational)
+
+# ---------------------------------------------------------------------------
+# Baseline (source) training of the network weights W on VisDrone.
+# This produces the source checkpoint reused by every target-domain experiment.
+# ---------------------------------------------------------------------------
+source_training:
+  model: yolo26s.pt            # falls back to yolo26s.yaml then yolo11s if unavailable
+  epochs: 100
+
+# ---------------------------------------------------------------------------
+# Target-domain split sizes. D_val_target is the SMALL labelled subset used to
+# guide adaptation; the remainder is the strictly held-out test set.
+# Same split (seeded) is reused by every baseline.
+# ---------------------------------------------------------------------------
+target_splits:
+  val_per_domain: 200          # |D_val_target| per target domain
+  max_test_per_domain: 3000    # held-out test cap (video-disjoint)
+  split_seed: 0                # deterministic, independent of experiment seeds
+
+# Metrics & statistics
+metrics:
+  primary: "mAP@0.5"
+  also: ["mAP@0.5:0.95", "precision", "recall", "AP_small", "AP_medium", "AP_large"]
+  significance_test: "wilcoxon"   # paired signed-rank, per-seed
+  alpha: 0.05
+
+# ---------------------------------------------------------------------------
+# CVGM / inner-loop protocol (v2 — fixes train-eval mismatch & unstable meta-search).
+#
+# v1 used the full custom trainer (MuSGD + TFL + CLAHE preprocess) inside every
+# 12-epoch inner run. That crippled source training (~10% VisDrone mAP vs 51%
+# stock) and the SPSA objective became meaningless. v2 defaults:
+#   * meta-search (inner): warm-start from source W*, stock Ultralytics trainer,
+#     tune augmentation + lr only (reliable black-box signal).
+#   * final retrain: full source epochs from base with θ_opt aug (stock trainer).
+#   * optional custom trainer (STAL/TFL/ProgLoss/MuSGD) only when explicitly enabled.
+# ---------------------------------------------------------------------------
+cvgm:
+  warm_start_source: true          # inner loop fine-tunes W* instead of retraining from COCO
+  inner_use_custom_trainer: false  # stock trainer for SPSA / RS / TPE inner runs
+  final_use_custom_trainer: false  # stock trainer for 100-epoch CVGM final model
+  inner_tune_loss_params: false    # if true, STAL/TFL/mc_dropout enter the search (custom trainer)
+  apply_clahe_at_eval: false       # CLAHE in preprocess_batch is train-only; keep off until dataset hook

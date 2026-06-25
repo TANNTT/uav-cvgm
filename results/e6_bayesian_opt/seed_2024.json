@@ -1,0 +1,79 @@
+{
+  "method": "bayesian_opt",
+  "protocol": "cvgm_v2",
+  "cvgm_config": {
+    "warm_start_source": true,
+    "inner_use_custom_trainer": false,
+    "final_use_custom_trainer": false,
+    "inner_tune_loss_params": false,
+    "apply_clahe_at_eval": false
+  },
+  "best_v_val": 0.6157250390694694,
+  "best_config": {
+    "k": 0.3213401130755186,
+    "tau_min": 0.26450365218047034,
+    "tau_base": 0.49534272790840445,
+    "eta": 1.44413360233392,
+    "alpha": 0.32943417528523483,
+    "beta": 0.8987428427458779,
+    "gamma": 2.220103102162102,
+    "lambda_tfl": 1.004724710924851,
+    "mosaic": 0.35382433527072144,
+    "mixup": 0.043018269756847805,
+    "flipud": 0.3816837111416652,
+    "fliplr": 0.4332873759604257,
+    "clahe_clip": 1.8672603854777896,
+    "hsv_h": 0.09420867848216236,
+    "hsv_s": 0.6247777180539923,
+    "hsv_v": 0.6490677217096782,
+    "mc_dropout_p": 0.18104507423825889,
+    "lr": 0.005651923053583582
+  },
+  "inner_epochs_total": 120,
+  "final_source_epochs": 100,
+  "final_source_map50": 0.0,
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.3250030373709938,
+      "map5095": 0.14394028277103665,
+      "precision": 0.4195007105990631,
+      "recall": 0.4116613277497281,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024,
+      "per_class_map50": {
+        "pedestrian": 0.037583575943180965,
+        "bicycle": 0.0003483586094225513,
+        "motorcycle": 0.0640782755998425,
+        "car": 0.2588201375119469,
+        "van": 0.11647877549908639,
+        "truck": 0.23573613814311903,
+        "bus": 0.3744761146181896,
+        "tricycle": 0.06400088624350532
+      }
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.6813202800508339,
+      "map5095": 0.32278426403602023,
+      "precision": 0.6117187688282159,
+      "recall": 0.6612945532166263,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024,
+      "per_class_map50": {
+        "pedestrian": 0.32278426403602023,
+        "bicycle": 0.32278426403602023,
+        "motorcycle": 0.12776428870537695,
+        "car": 0.5178042393666635,
+        "van": 0.32278426403602023,
+        "truck": 0.32278426403602023,
+        "bus": 0.32278426403602023,
+        "tricycle": 0.32278426403602023
+      }
+    }
+  }
+}

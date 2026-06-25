@@ -1,0 +1,111 @@
+# CVGM hyperparameter search space Theta (Eq. 13 / Section III.B).
+# Theta = {k, tau_min, theta_spatial, theta_photo, lambda_TFL, alpha, beta, gamma, eta}
+#
+# The SAME space is shared by CVGM (gradient-based), Random Search (E5) and
+# Bayesian Optimization (E6) so that only the *search strategy* differs.
+#
+# Each entry: type (float/int/categorical), bounds (low, high) or choices,
+# init (CVGM warm start / default), and `log` for log-uniform sampling.
+
+# --- Small-Target-Aware Label Assignment (STAL) ---
+k:                       # scaling exponent in tau_dyn (Eq. 2)
+  type: float
+  low: 0.3
+  high: 1.5
+  init: 0.75
+tau_min:                 # floor of the dynamic IoU assignment threshold
+  type: float
+  low: 0.05
+  high: 0.40
+  init: 0.10
+tau_base:                # base IoU threshold (fixed reference for tau_dyn)
+  type: float
+  low: 0.30
+  high: 0.60
+  init: 0.50
+eta:                     # shift-sensitivity coefficient for tau_dyn^shift (Eq. 2')
+  type: float
+  low: 0.0
+  high: 2.0
+  init: 0.5
+
+# --- Tversky-Focal Loss (Eqs. 4-5); constraint beta > alpha (FN penalised) ---
+alpha:                   # false-positive weight
+  type: float
+  low: 0.1
+  high: 0.5
+  init: 0.3
+beta:                    # false-negative weight (must exceed alpha)
+  type: float
+  low: 0.5
+  high: 0.9
+  init: 0.7
+gamma:                   # focal modifier (>= 1)
+  type: float
+  low: 1.0
+  high: 3.0
+  init: 1.5
+lambda_tfl:              # TFL weight in L_train (Eq. 6)
+  type: float
+  low: 0.0
+  high: 2.0
+  init: 0.5
+
+# --- Spatial augmentation policy (theta_spatial) ---
+mosaic:
+  type: float
+  low: 0.0
+  high: 1.0
+  init: 1.0
+mixup:
+  type: float
+  low: 0.0
+  high: 0.3
+  init: 0.1
+flipud:                  # vertical flip prob (orientation invariance, top-down)
+  type: float
+  low: 0.0
+  high: 0.5
+  init: 0.2
+fliplr:
+  type: float
+  low: 0.0
+  high: 0.5
+  init: 0.5
+
+# --- Localised photometric normalisation (theta_photo) ---
+clahe_clip:              # CLAHE clip limit for local contrast normalisation
+  type: float
+  low: 0.0
+  high: 4.0
+  init: 2.0
+hsv_h:
+  type: float
+  low: 0.0
+  high: 0.1
+  init: 0.015
+hsv_s:
+  type: float
+  low: 0.0
+  high: 0.9
+  init: 0.7
+hsv_v:
+  type: float
+  low: 0.0
+  high: 0.9
+  init: 0.4
+
+# --- Monte Carlo dropout (regularisation, MC-C3k2 / MC-C2PSA blocks) ---
+mc_dropout_p:
+  type: float
+  low: 0.0
+  high: 0.3
+  init: 0.1
+
+# --- Inner-loop learning rate (theta_lr, MuSGD) ---
+lr:
+  type: float
+  low: 1.0e-4
+  high: 1.0e-2
+  init: 1.0e-3
+  log: true

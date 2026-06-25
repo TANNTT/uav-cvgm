@@ -1,0 +1,58 @@
+# Unified cross-domain taxonomy
+# ---------------------------------------------------------------------------
+# VisDrone (source), UIT-ADrone (Vietnam) and TAI (Spain) use different label
+# spaces. To train on one domain and evaluate zero-shot on the others we map
+# every dataset onto a single shared taxonomy of 8 vehicle/VRU categories.
+
+unified:
+  names:
+    0: pedestrian
+    1: bicycle
+    2: motorcycle
+    3: car
+    4: van
+    5: truck
+    6: bus
+    7: tricycle
+
+# ---------------------------------------------------------------------------
+# Per-dataset source-index -> unified-index maps.
+# Indices on the left are the ORIGINAL class ids of each dataset.
+# A value of -1 means "drop this class" (not present in unified taxonomy).
+# ---------------------------------------------------------------------------
+
+# VisDrone original order (after the standard visdrone2yolo `cls = id - 1`):
+# 0 pedestrian, 1 people, 2 bicycle, 3 car, 4 van, 5 truck,
+# 6 tricycle, 7 awning-tricycle, 8 bus, 9 motor
+visdrone:
+  0: 0   # pedestrian -> pedestrian
+  1: 0   # people     -> pedestrian
+  2: 1   # bicycle    -> bicycle
+  3: 3   # car        -> car
+  4: 4   # van        -> van
+  5: 5   # truck      -> truck
+  6: 7   # tricycle   -> tricycle
+  7: 7   # awning-tricycle -> tricycle
+  8: 6   # bus        -> bus
+  9: 2   # motor      -> motorcycle
+
+# UIT-ADrone original order (train.json / converted_test categories):
+# 0 bus, 1 car, 2 bike, 3 ped, 4 motorbike, 5 truck, 6 tricycle, 7 van
+uit:
+  0: 6   # bus       -> bus
+  1: 3   # car       -> car
+  2: 1   # bike      -> bicycle
+  3: 0   # ped       -> pedestrian
+  4: 2   # motorbike -> motorcycle
+  5: 5   # truck     -> truck
+  6: 7   # tricycle  -> tricycle
+  7: 4   # van       -> van
+
+# TAI (Spain) only annotates 2 classes in the .txt files: ids {0, 1}.
+# Empirically id 0 dominates (~137k boxes) and id 1 is rare (~17k boxes).
+# The TAI paper (Sanchez-Soriano et al., 2022) annotates "car" and "motorcycle".
+# ASSUMPTION (verify against the dataset's own README before publication):
+#   0 -> car, 1 -> motorcycle
+tai:
+  0: 3   # car        -> car
+  1: 2   # motorcycle -> motorcycle

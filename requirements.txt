@@ -1,0 +1,25 @@
+# Core deep-learning stack
+# NOTE: torch / torchvision must match your installed NVIDIA driver.
+# The default conda env on this machine ships torch 2.12.0+cu130, whose
+# CUDA runtime is newer than the installed driver (see README "Environment").
+# Pin a build that matches your driver, e.g. for CUDA 12.1:
+#   pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2
+torchvision>=0.17
+
+# Detection framework (provides YOLO26 / YOLOv26 models)
+ultralytics>=8.4.0
+
+# Hyperparameter optimisation baselines (E6)
+optuna>=3.6
+
+# Scientific / data stack
+numpy>=1.26
+scipy>=1.11          # Wilcoxon signed-rank test
+pandas>=2.1          # results aggregation
+pyyaml>=6.0
+opencv-python>=4.9   # local photometric normalisation (CLAHE)
+pillow>=10.0
+tqdm>=4.66
+matplotlib>=3.8      # plotting training curves / PR curves
+pycocotools>=2.0.7   # UIT-ADrone COCO parsing & AP_S/M/L evaluation

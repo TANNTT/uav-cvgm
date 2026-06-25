@@ -1,0 +1,2 @@
+# Git LFS (optional): enable if you commit processed labels (~314 MB) directly to GitHub
+data/processed/**/labels/** filter=lfs diff=lfs merge=lfs -text

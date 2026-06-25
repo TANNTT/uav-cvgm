@@ -1,0 +1,22 @@
+# Copy to configs/paths.yaml and set absolute paths to your local raw datasets.
+# Processed labels and splits are included in the release bundle; images are
+# symlinked from raw roots when you run scripts/00_prepare_data.sh.
+
+raw:
+  visdrone:
+    root: /path/to/VisDrone-Dataset
+    train: VisDrone2019-DET-train
+    val: VisDrone2019-DET-val
+    test: VisDrone2019-DET-test-dev
+  tai:
+    root: /path/to/TAI-Dataset
+    scenes_csv: scenes.csv
+  uit:
+    root: /path/to/UIT-Adrone-Dataset
+    train_json: train.json
+    test_json: test.json
+    train_frames: train/frames
+    test_frames: test/frames
+    converted_test: converted_test/yolo
+
+processed_root: data/processed

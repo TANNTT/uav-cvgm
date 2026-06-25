@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+env/
+
+# Local config overrides (use paths.example.yaml as template)
+configs/paths.local.yaml
+
+# Raw images — symlinked at runtime, not committed
+data/processed/**/images/
+data/raw/
+*.cache
+
+# Training artifacts (regenerate via scripts)
+runs/
+experiments/runs/
+results/**/*.pt
+results/**/weights/
+results/logs/
+results/_invalid_*/
+results/diagnostics/
+wandb/
+
+# Model weights
+*.pt
+*.pth
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large local archives (use GitHub Releases / Zenodo)
+*.tar.gz
