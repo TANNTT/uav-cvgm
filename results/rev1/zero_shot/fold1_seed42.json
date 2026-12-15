@@ -1,0 +1,54 @@
+{
+  "method": "zero_shot",
+  "fold": 1,
+  "seed": 42,
+  "weights": "<REPO>/results/source/yolo26s_visdrone_seed42/weights/best.pt",
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.30327124792317717,
+      "map5095": 0.130266957316086,
+      "precision": 0.40959955653888125,
+      "recall": 0.37375606918702536,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 42,
+      "per_class_map50": {
+        "pedestrian": 0.02516219732381079,
+        "bicycle": 0.00017527315986211545,
+        "motorcycle": 0.05500587179132262,
+        "car": 0.21389706879171339,
+        "van": 0.07973538807351226,
+        "truck": 0.24939423151526693,
+        "bus": 0.357757586119292,
+        "tricycle": 0.06100804175390776
+      }
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.49767863329095174,
+      "map5095": 0.2679111398533036,
+      "precision": 0.504738987758961,
+      "recall": 0.42184531858267477,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 42,
+      "per_class_map50": {
+        "pedestrian": 0.2679111398533036,
+        "bicycle": 0.2679111398533036,
+        "motorcycle": 0.03423524803815209,
+        "car": 0.5015870316684551,
+        "van": 0.2679111398533036,
+        "truck": 0.2679111398533036,
+        "bus": 0.2679111398533036,
+        "tricycle": 0.2679111398533036
+      }
+    }
+  },
+  "timing": {
+    "eval_h": 0.13377912322680155,
+    "n_gpus": 1
+  }
+}

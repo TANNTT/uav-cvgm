@@ -1,0 +1,19 @@
+{
+ "seed": 2024,
+ "group": "sec8",
+ "weights": "<REPO>/results/source/yolo26s_visdrone_seed2024/weights/best.pt",
+ "imgsz": 960,
+ "map50": 0.8790094583868509,
+ "map50_95": 0.5474071652956587,
+ "ap50_per_class": {
+  "car": 0.8790094583868509
+ },
+ "ap50_95_per_class": {
+  "car": 0.5474071652956587
+ },
+ "n_instances_per_class": {
+  "car": 3107
+ },
+ "n_images": 2297,
+ "seconds": 322.9
+}

@@ -1,0 +1,19 @@
+{
+ "seed": 42,
+ "group": "canh_urban_intersection",
+ "weights": "<REPO>/results/source/yolo26s_visdrone_seed42/weights/best.pt",
+ "imgsz": 960,
+ "map50": 0.8944532633514597,
+ "map50_95": 0.5073839303266345,
+ "ap50_per_class": {
+  "car": 0.8944532633514597
+ },
+ "ap50_95_per_class": {
+  "car": 0.5073839303266345
+ },
+ "n_instances_per_class": {
+  "car": 10759
+ },
+ "n_images": 2462,
+ "seconds": 119.5
+}

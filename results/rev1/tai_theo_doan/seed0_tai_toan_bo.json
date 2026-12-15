@@ -1,0 +1,22 @@
+{
+ "seed": 0,
+ "group": "tai_toan_bo",
+ "weights": "<REPO>/results/source/yolo26s_visdrone_seed0/weights/best.pt",
+ "imgsz": 960,
+ "map50": 0.6081820936210464,
+ "map50_95": 0.29200057339154734,
+ "ap50_per_class": {
+  "motorcycle": 0.3456763837117359,
+  "car": 0.8706878035303568
+ },
+ "ap50_95_per_class": {
+  "motorcycle": 0.0821984790427649,
+  "car": 0.5018026677403299
+ },
+ "n_instances_per_class": {
+  "motorcycle": 17726,
+  "car": 137612
+ },
+ "n_images": 16363,
+ "seconds": 1677.4
+}

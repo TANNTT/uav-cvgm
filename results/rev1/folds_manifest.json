@@ -1,0 +1,126 @@
+{
+  "fold_seed": 2026,
+  "videos_per_fold": 3,
+  "n_val_per_domain": 200,
+  "max_test_per_domain": 3000,
+  "folds": {
+    "1": {
+      "uit": {
+        "val_videos": [
+          "50m_90d_morning_congkhuA_22_3",
+          "DJI_0086",
+          "DJI_0143"
+        ],
+        "val_video_frames": [
+          1466,
+          421,
+          2220
+        ],
+        "n_val": 200,
+        "n_test": 3000,
+        "n_test_videos": 47
+      },
+      "tai": {
+        "val_videos": [
+          "sec1",
+          "sec5",
+          "sec8"
+        ],
+        "val_video_frames": [
+          4500,
+          1324,
+          2297
+        ],
+        "n_val": 200,
+        "n_test": 3000,
+        "n_test_videos": 9
+      }
+    },
+    "2": {
+      "uit": {
+        "val_videos": [
+          "DJI_0073",
+          "DJI_0080",
+          "DJI_0105"
+        ],
+        "val_video_frames": [
+          1413,
+          869,
+          3062
+        ],
+        "n_val": 200,
+        "n_test": 3000,
+        "n_test_videos": 47
+      },
+      "tai": {
+        "val_videos": [
+          "sec7",
+          "secb",
+          "secc"
+        ],
+        "val_video_frames": [
+          1292,
+          718,
+          476
+        ],
+        "n_val": 200,
+        "n_test": 3000,
+        "n_test_videos": 9
+      }
+    },
+    "3": {
+      "uit": {
+        "val_videos": [
+          "50m_90d_morning_ngatuanninh_16_3",
+          "DJI_0079",
+          "DJI_0102"
+        ],
+        "val_video_frames": [
+          2222,
+          4941,
+          411
+        ],
+        "n_val": 200,
+        "n_test": 3000,
+        "n_test_videos": 47
+      },
+      "tai": {
+        "val_videos": [
+          "sec3",
+          "sec4",
+          "sec9"
+        ],
+        "val_video_frames": [
+          1501,
+          2332,
+          807
+        ],
+        "n_val": 200,
+        "n_test": 3000,
+        "n_test_videos": 9
+      }
+    },
+    "0": {
+      "uit": {
+        "val_videos": [
+          "DJI_0066",
+          "DJI_0091",
+          "DJI_0142"
+        ],
+        "note": "original published split (smallest videos)"
+      },
+      "tai": {
+        "val_videos": [
+          "sec2",
+          "sec6",
+          "seca"
+        ],
+        "note": "original published split (smallest videos)"
+      }
+    }
+  },
+  "budgets_fold0": [
+    50,
+    100
+  ]
+}

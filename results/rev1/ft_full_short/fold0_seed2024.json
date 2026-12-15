@@ -1,0 +1,66 @@
+{
+  "method": "ft_full_short",
+  "fold": 0,
+  "seed": 2024,
+  "epochs": 30,
+  "train_overrides": {
+    "optimizer": "AdamW",
+    "lr0": 0.0001,
+    "warmup_epochs": 1,
+    "warmup_bias_lr": 0.0,
+    "val": false
+  },
+  "checkpoint": "last.pt",
+  "trainable": "all",
+  "n_layers": 24,
+  "n_backbone_layers": 11,
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.25649968566583087,
+      "map5095": 0.1062198258512573,
+      "precision": 0.46635519488198884,
+      "recall": 0.34387081675267217,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024,
+      "per_class_map50": {
+        "pedestrian": 0.006330081417988726,
+        "bicycle": 0.0,
+        "motorcycle": 0.027567095954366194,
+        "car": 0.20923925969863416,
+        "van": 0.02714225453857021,
+        "truck": 0.2062685997418499,
+        "bus": 0.3267033619277081,
+        "tricycle": 0.046507953530941254
+      }
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.6098467801225542,
+      "map5095": 0.3237118403242719,
+      "precision": 0.5916406922514962,
+      "recall": 0.6215331409703022,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024,
+      "per_class_map50": {
+        "pedestrian": 0.3237118403242719,
+        "bicycle": 0.3237118403242719,
+        "motorcycle": 0.09086842969105306,
+        "car": 0.5565552509574907,
+        "van": 0.3237118403242719,
+        "truck": 0.3237118403242719,
+        "bus": 0.3237118403242719,
+        "tricycle": 0.3237118403242719
+      }
+    }
+  },
+  "timing": {
+    "train_h": 0.0388912527428733,
+    "n_gpus": 2,
+    "note": "wall-clock; excludes the shared source model W*"
+  }
+}

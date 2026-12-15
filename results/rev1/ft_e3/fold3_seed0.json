@@ -1,0 +1,60 @@
+{
+  "method": "ft_e3",
+  "fold": 3,
+  "seed": 0,
+  "epochs": 1944,
+  "train_overrides": {},
+  "checkpoint": "best.pt",
+  "trainable": "all",
+  "n_layers": 24,
+  "n_backbone_layers": 11,
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.11955744652772352,
+      "map5095": 0.04816244581543773,
+      "precision": 0.21113912246558103,
+      "recall": 0.18294578922620627,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 0,
+      "per_class_map50": {
+        "pedestrian": 0.0003716300885118071,
+        "bicycle": 0.0,
+        "motorcycle": 0.00868588070528674,
+        "car": 0.05495159027487182,
+        "van": 0.00016666666666666666,
+        "truck": 0.04495900161719167,
+        "bus": 0.2756025749487509,
+        "tricycle": 0.0005622222222222222
+      }
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.3422450475144975,
+      "map5095": 0.1950667410083746,
+      "precision": 0.6403336142651447,
+      "recall": 0.3785349855650417,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 0,
+      "per_class_map50": {
+        "pedestrian": 0.1950667410083746,
+        "bicycle": 0.1950667410083746,
+        "motorcycle": 0.039108849117998765,
+        "car": 0.3510246328987504,
+        "van": 0.1950667410083746,
+        "truck": 0.1950667410083746,
+        "bus": 0.1950667410083746,
+        "tricycle": 0.1950667410083746
+      }
+    }
+  },
+  "timing": {
+    "train_h": 3.2786742613050674,
+    "n_gpus": 2,
+    "note": "wall-clock; excludes the shared source model W*"
+  }
+}

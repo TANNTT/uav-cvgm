@@ -1,0 +1,19 @@
+{
+ "seed": 42,
+ "group": "canh_split_roundabout",
+ "weights": "<REPO>/results/source/yolo26s_visdrone_seed42/weights/best.pt",
+ "imgsz": 960,
+ "map50": 0.9315579703175497,
+ "map50_95": 0.5963074297121482,
+ "ap50_per_class": {
+  "car": 0.9315579703175497
+ },
+ "ap50_95_per_class": {
+  "car": 0.5963074297121482
+ },
+ "n_instances_per_class": {
+  "car": 3107
+ },
+ "n_images": 2297,
+ "seconds": 321.7
+}

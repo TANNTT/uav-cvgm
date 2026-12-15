@@ -1,0 +1,50 @@
+{
+  "method": "bn_val200",
+  "fold": 1,
+  "seed": 2024,
+  "preprocess": "rect letterbox, RGB/255",
+  "recal": {
+    "uit": {
+      "n_bn_layers": 114,
+      "n_images": 200,
+      "shapes": {
+        "[544, 960, 3]": 200
+      }
+    },
+    "tai": {
+      "n_bn_layers": 114,
+      "n_images": 200,
+      "shapes": {
+        "[544, 960, 3]": 200
+      }
+    }
+  },
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.23633539650825008,
+      "map5095": 0.10611471004865206,
+      "precision": 0.341972354614402,
+      "recall": 0.30074816057070897,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.5564454286499776,
+      "map5095": 0.27907180882532556,
+      "precision": 0.4842358731776517,
+      "recall": 0.5739739340244794,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024
+    }
+  },
+  "timing": {
+    "total_h": 0.15149333735307058,
+    "n_gpus": 1
+  }
+}

@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Improving Cross-Geographical Generalization in UAV Vehicle Detection via Bi-Level Hyperparameter Optimization"
-version: 1.0.0
-date-released: 2026-06-16
+title: "Training-Policy versus Weight-Based Adaptation for Cross-Geographical Vehicle Detection from Unmanned Aerial Vehicles"
+version: 1.1.0
+date-released: 2026-12-15
 authors:
   - family-names: Nguyen
     given-names: Thi-Thanh-Tan
-    affiliation: "Electric Power University, Hanoi, Vietnam"
+    affiliation: "Faculty of Computing and Digital Energy Technologies, Electric Power University, Hanoi, Vietnam"
     email: tanntt@epu.edu.vn
   - family-names: Nguyen-Trong
     given-names: Khanh
-    affiliation: "Posts and Telecommunications Institute of Technology (PTIT), Hanoi, Vietnam"
+    affiliation: "Intelligent Computing for Sustainable Development Lab & Faculty of Information Technology, Posts and Telecommunications Institute of Technology (PTIT), Hanoi, Vietnam"
     email: khanhnt@ptit.edu.vn
 repository-code: "https://github.com/TANNTT/uav-cvgm"
 license: MIT
@@ -23,13 +23,14 @@ keywords:
   - CVGM
   - YOLO
 abstract: >
-  Source code and experimental artifacts for cross-geographical UAV vehicle
-  detection. A YOLOv26s detector trained on VisDrone is adapted to
-  UIT-ADrone (Vietnam) and TAI (Spain) via CVGM bi-level SPSA hyperparameter
-  optimization over augmentation and learning-rate policies.
+  Source code and experimental artifacts for a controlled benchmark of
+  few-label cross-geographical UAV vehicle detection. A YOLOv26s detector
+  trained on VisDrone is adapted to UIT-ADrone (Vietnam) and TAI (Spain) by
+  weight-based methods and by training-policy methods, including CVGM, an
+  SPSA-based bi-level search over augmentation and learning-rate hyperparameters.
 preferred-citation:
   type: article
-  title: "Improving Cross-Geographical Generalization in UAV Vehicle Detection via Bi-Level Hyperparameter Optimization"
+  title: "Training-Policy versus Weight-Based Adaptation for Cross-Geographical Vehicle Detection from Unmanned Aerial Vehicles"
   authors:
     - family-names: Nguyen
       given-names: Thi-Thanh-Tan

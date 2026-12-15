@@ -1,0 +1,22 @@
+{
+ "seed": 2024,
+ "group": "canh_roundabout_far",
+ "weights": "<REPO>/results/source/yolo26s_visdrone_seed2024/weights/best.pt",
+ "imgsz": 960,
+ "map50": 0.6173704182948532,
+ "map50_95": 0.29592312914223473,
+ "ap50_per_class": {
+  "motorcycle": 0.3383702564568165,
+  "car": 0.8963705801328898
+ },
+ "ap50_95_per_class": {
+  "motorcycle": 0.09702693822822225,
+  "car": 0.4948193200562471
+ },
+ "n_instances_per_class": {
+  "motorcycle": 6975,
+  "car": 64844
+ },
+ "n_images": 1814,
+ "seconds": 310.6
+}

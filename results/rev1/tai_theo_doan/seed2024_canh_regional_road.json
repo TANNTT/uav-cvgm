@@ -1,0 +1,22 @@
+{
+ "seed": 2024,
+ "group": "canh_regional_road",
+ "weights": "<REPO>/results/source/yolo26s_visdrone_seed2024/weights/best.pt",
+ "imgsz": 960,
+ "map50": 0.7770088678425555,
+ "map50_95": 0.3274015559696857,
+ "ap50_per_class": {
+  "motorcycle": 0.6520175429418218,
+  "car": 0.9020001927432891
+ },
+ "ap50_95_per_class": {
+  "motorcycle": 0.18031498539538826,
+  "car": 0.47448812654398315
+ },
+ "n_instances_per_class": {
+  "motorcycle": 10281,
+  "car": 14577
+ },
+ "n_images": 4500,
+ "seconds": 254.9
+}

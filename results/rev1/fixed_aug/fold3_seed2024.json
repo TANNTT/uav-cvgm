@@ -1,0 +1,54 @@
+{
+  "method": "fixed_aug",
+  "fold": 3,
+  "seed": 2024,
+  "weights": "<REPO>/runs/detect/runs/e4/fixedaug_seed2024/weights/best.pt",
+  "targets": {
+    "uit": {
+      "dataset": "uit",
+      "map50": 0.34403921878965793,
+      "map5095": 0.15505701622221396,
+      "precision": 0.44322519819323236,
+      "recall": 0.42551923911511047,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024,
+      "per_class_map50": {
+        "pedestrian": 0.04477925032835423,
+        "bicycle": 0.00014057295040942553,
+        "motorcycle": 0.06850237654838455,
+        "car": 0.2661564702729173,
+        "van": 0.07652596651364527,
+        "truck": 0.26744376414548937,
+        "bus": 0.4151134585295807,
+        "tricycle": 0.10179427048893104
+      }
+    },
+    "tai": {
+      "dataset": "tai",
+      "map50": 0.7363437345465174,
+      "map5095": 0.33125103901750697,
+      "precision": 0.7194004716343195,
+      "recall": 0.7100864581812496,
+      "ap_small": NaN,
+      "ap_medium": NaN,
+      "ap_large": NaN,
+      "seed": 2024,
+      "per_class_map50": {
+        "pedestrian": 0.33125103901750697,
+        "bicycle": 0.33125103901750697,
+        "motorcycle": 0.16817585904284177,
+        "car": 0.4943262189921723,
+        "van": 0.33125103901750697,
+        "truck": 0.33125103901750697,
+        "bus": 0.33125103901750697,
+        "tricycle": 0.33125103901750697
+      }
+    }
+  },
+  "timing": {
+    "eval_h": 0.031207176910506354,
+    "n_gpus": 1
+  }
+}

@@ -1,0 +1,576 @@
+New https://pypi.org/project/ultralytics/8.4.226 available 😃 Update with 'pip install -U ultralytics'
+Ultralytics 8.4.67 🚀 Python-3.11.15 torch-2.6.0+cu126 CUDA:0 (NVIDIA GeForce RTX 4090, 24083MiB)
+                                                      CUDA:1 (NVIDIA GeForce RTX 4090, 24083MiB)
+engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=<REPO>/data/processed/target_val_combined.yaml, degrees=0.0, deterministic=True, device=0,1, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=30, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=11, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=960, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0001, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=<REPO>/results/source/yolo26s_visdrone_seed2024/weights/best.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=f0_freeze_backbone_seed2024, nbs=64, nms=False, opset=None, optimize=False, optimizer=AdamW, overlap_mask=True, patience=0, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=<REPO>/results/rev1/ft_runs, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=<REPO>/results/rev1/ft_runs/f0_freeze_backbone_seed2024, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=2024, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=False, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.0, warmup_epochs=1, warmup_momentum=0.8, weight_decay=0.0005, workers=8, workspace=None
+
+                   from  n    params  module                                       arguments
+  0                  -1  1       928  ultralytics.nn.modules.conv.Conv             [3, 32, 3, 2]
+  1                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]
+  2                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]
+  3                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+  4                  -1  1    103360  ultralytics.nn.modules.block.C3k2            [128, 256, 1, False, 0.25]
+  5                  -1  1    590336  ultralytics.nn.modules.conv.Conv             [256, 256, 3, 2]
+  6                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]
+  7                  -1  1   1180672  ultralytics.nn.modules.conv.Conv             [256, 512, 3, 2]
+  8                  -1  1   1380352  ultralytics.nn.modules.block.C3k2            [512, 512, 1, True]
+  9                  -1  1    656896  ultralytics.nn.modules.block.SPPF            [512, 512, 5, 3, True]
+ 10                  -1  1    990976  ultralytics.nn.modules.block.C2PSA           [512, 512, 1]
+ 11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+ 12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 13                  -1  1    477184  ultralytics.nn.modules.block.C3k2            [768, 256, 1, True]
+ 14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+ 15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 16                  -1  1    136192  ultralytics.nn.modules.block.C3k2            [512, 128, 1, True]
+ 17                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+ 18            [-1, 13]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 19                  -1  1    378880  ultralytics.nn.modules.block.C3k2            [384, 256, 1, True]
+ 20                  -1  1    590336  ultralytics.nn.modules.conv.Conv             [256, 256, 3, 2]
+ 21            [-1, 10]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 22                  -1  1   1843712  ultralytics.nn.modules.block.C3k2            [768, 512, 1, True, 0.5, True]
+ 23        [16, 19, 22]  1    938056  ultralytics.nn.modules.head.Detect           [8, 1, True, [128, 256, 512]]
+YOLO26s summary: 260 layers, 9,954,056 parameters, 9,954,056 gradients, 22.5 GFLOPs
+
+Transferred 708/708 items from pretrained weights
+DDP: debug command <CONDA_ENVS>/uavcvgm/bin/python -m torch.distributed.run --nproc_per_node 2 --master_port 42561 <ULTRALYTICS_CONFIG>/DDP/_temp_yrds3e31130128280057424.py
+Ultralytics 8.4.67 🚀 Python-3.11.15 torch-2.6.0+cu126 CUDA:0 (NVIDIA GeForce RTX 4090, 24083MiB)
+                                                      CUDA:1 (NVIDIA GeForce RTX 4090, 24083MiB)
+Transferred 708/708 items from pretrained weights
+Freezing layer 'model.0.conv.weight'
+Freezing layer 'model.0.bn.weight'
+Freezing layer 'model.0.bn.bias'
+Freezing layer 'model.1.conv.weight'
+Freezing layer 'model.1.bn.weight'
+Freezing layer 'model.1.bn.bias'
+Freezing layer 'model.2.cv1.conv.weight'
+Freezing layer 'model.2.cv1.bn.weight'
+Freezing layer 'model.2.cv1.bn.bias'
+Freezing layer 'model.2.cv2.conv.weight'
+Freezing layer 'model.2.cv2.bn.weight'
+Freezing layer 'model.2.cv2.bn.bias'
+Freezing layer 'model.2.m.0.cv1.conv.weight'
+Freezing layer 'model.2.m.0.cv1.bn.weight'
+Freezing layer 'model.2.m.0.cv1.bn.bias'
+Freezing layer 'model.2.m.0.cv2.conv.weight'
+Freezing layer 'model.2.m.0.cv2.bn.weight'
+Freezing layer 'model.2.m.0.cv2.bn.bias'
+Freezing layer 'model.3.conv.weight'
+Freezing layer 'model.3.bn.weight'
+Freezing layer 'model.3.bn.bias'
+Freezing layer 'model.4.cv1.conv.weight'
+Freezing layer 'model.4.cv1.bn.weight'
+Freezing layer 'model.4.cv1.bn.bias'
+Freezing layer 'model.4.cv2.conv.weight'
+Freezing layer 'model.4.cv2.bn.weight'
+Freezing layer 'model.4.cv2.bn.bias'
+Freezing layer 'model.4.m.0.cv1.conv.weight'
+Freezing layer 'model.4.m.0.cv1.bn.weight'
+Freezing layer 'model.4.m.0.cv1.bn.bias'
+Freezing layer 'model.4.m.0.cv2.conv.weight'
+Freezing layer 'model.4.m.0.cv2.bn.weight'
+Freezing layer 'model.4.m.0.cv2.bn.bias'
+Freezing layer 'model.5.conv.weight'
+Freezing layer 'model.5.bn.weight'
+Freezing layer 'model.5.bn.bias'
+Freezing layer 'model.6.cv1.conv.weight'
+Freezing layer 'model.6.cv1.bn.weight'
+Freezing layer 'model.6.cv1.bn.bias'
+Freezing layer 'model.6.cv2.conv.weight'
+Freezing layer 'model.6.cv2.bn.weight'
+Freezing layer 'model.6.cv2.bn.bias'
+Freezing layer 'model.6.m.0.cv1.conv.weight'
+Freezing layer 'model.6.m.0.cv1.bn.weight'
+Freezing layer 'model.6.m.0.cv1.bn.bias'
+Freezing layer 'model.6.m.0.cv2.conv.weight'
+Freezing layer 'model.6.m.0.cv2.bn.weight'
+Freezing layer 'model.6.m.0.cv2.bn.bias'
+Freezing layer 'model.6.m.0.cv3.conv.weight'
+Freezing layer 'model.6.m.0.cv3.bn.weight'
+Freezing layer 'model.6.m.0.cv3.bn.bias'
+Freezing layer 'model.6.m.0.m.0.cv1.conv.weight'
+Freezing layer 'model.6.m.0.m.0.cv1.bn.weight'
+Freezing layer 'model.6.m.0.m.0.cv1.bn.bias'
+Freezing layer 'model.6.m.0.m.0.cv2.conv.weight'
+Freezing layer 'model.6.m.0.m.0.cv2.bn.weight'
+Freezing layer 'model.6.m.0.m.0.cv2.bn.bias'
+Freezing layer 'model.6.m.0.m.1.cv1.conv.weight'
+Freezing layer 'model.6.m.0.m.1.cv1.bn.weight'
+Freezing layer 'model.6.m.0.m.1.cv1.bn.bias'
+Freezing layer 'model.6.m.0.m.1.cv2.conv.weight'
+Freezing layer 'model.6.m.0.m.1.cv2.bn.weight'
+Freezing layer 'model.6.m.0.m.1.cv2.bn.bias'
+Freezing layer 'model.7.conv.weight'
+Freezing layer 'model.7.bn.weight'
+Freezing layer 'model.7.bn.bias'
+Freezing layer 'model.8.cv1.conv.weight'
+Freezing layer 'model.8.cv1.bn.weight'
+Freezing layer 'model.8.cv1.bn.bias'
+Freezing layer 'model.8.cv2.conv.weight'
+Freezing layer 'model.8.cv2.bn.weight'
+Freezing layer 'model.8.cv2.bn.bias'
+Freezing layer 'model.8.m.0.cv1.conv.weight'
+Freezing layer 'model.8.m.0.cv1.bn.weight'
+Freezing layer 'model.8.m.0.cv1.bn.bias'
+Freezing layer 'model.8.m.0.cv2.conv.weight'
+Freezing layer 'model.8.m.0.cv2.bn.weight'
+Freezing layer 'model.8.m.0.cv2.bn.bias'
+Freezing layer 'model.8.m.0.cv3.conv.weight'
+Freezing layer 'model.8.m.0.cv3.bn.weight'
+Freezing layer 'model.8.m.0.cv3.bn.bias'
+Freezing layer 'model.8.m.0.m.0.cv1.conv.weight'
+Freezing layer 'model.8.m.0.m.0.cv1.bn.weight'
+Freezing layer 'model.8.m.0.m.0.cv1.bn.bias'
+Freezing layer 'model.8.m.0.m.0.cv2.conv.weight'
+Freezing layer 'model.8.m.0.m.0.cv2.bn.weight'
+Freezing layer 'model.8.m.0.m.0.cv2.bn.bias'
+Freezing layer 'model.8.m.0.m.1.cv1.conv.weight'
+Freezing layer 'model.8.m.0.m.1.cv1.bn.weight'
+Freezing layer 'model.8.m.0.m.1.cv1.bn.bias'
+Freezing layer 'model.8.m.0.m.1.cv2.conv.weight'
+Freezing layer 'model.8.m.0.m.1.cv2.bn.weight'
+Freezing layer 'model.8.m.0.m.1.cv2.bn.bias'
+Freezing layer 'model.9.cv1.conv.weight'
+Freezing layer 'model.9.cv1.bn.weight'
+Freezing layer 'model.9.cv1.bn.bias'
+Freezing layer 'model.9.cv2.conv.weight'
+Freezing layer 'model.9.cv2.bn.weight'
+Freezing layer 'model.9.cv2.bn.bias'
+Freezing layer 'model.10.cv1.conv.weight'
+Freezing layer 'model.10.cv1.bn.weight'
+Freezing layer 'model.10.cv1.bn.bias'
+Freezing layer 'model.10.cv2.conv.weight'
+Freezing layer 'model.10.cv2.bn.weight'
+Freezing layer 'model.10.cv2.bn.bias'
+Freezing layer 'model.10.m.0.attn.qkv.conv.weight'
+Freezing layer 'model.10.m.0.attn.qkv.bn.weight'
+Freezing layer 'model.10.m.0.attn.qkv.bn.bias'
+Freezing layer 'model.10.m.0.attn.proj.conv.weight'
+Freezing layer 'model.10.m.0.attn.proj.bn.weight'
+Freezing layer 'model.10.m.0.attn.proj.bn.bias'
+Freezing layer 'model.10.m.0.attn.pe.conv.weight'
+Freezing layer 'model.10.m.0.attn.pe.bn.weight'
+Freezing layer 'model.10.m.0.attn.pe.bn.bias'
+Freezing layer 'model.10.m.0.ffn.0.conv.weight'
+Freezing layer 'model.10.m.0.ffn.0.bn.weight'
+Freezing layer 'model.10.m.0.ffn.0.bn.bias'
+Freezing layer 'model.10.m.0.ffn.1.conv.weight'
+Freezing layer 'model.10.m.0.ffn.1.bn.weight'
+Freezing layer 'model.10.m.0.ffn.1.bn.bias'
+AMP: running Automatic Mixed Precision (AMP) checks...
+AMP: checks passed ✅
+train: Fast image access ✅ (ping: 5.2±4.6 ms, read: 628.7±493.1 MB/s, size: 1783.8 KB)
+train: Scanning <REPO>/data/processed/tai/labels... 400 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 400/400 131.2it/s 3.0s
+train: <REPO>/data/processed/uit/images/10273__DJI_0066__000110.jpg: 1 duplicate labels removed
+train: <REPO>/data/processed/uit/images/10275__DJI_0066__000120.jpg: 1 duplicate labels removed
+train: <REPO>/data/processed/uit/images/10276__DJI_0066__000125.jpg: 1 duplicate labels removed
+train: <REPO>/data/processed/uit/images/10277__DJI_0066__000130.jpg: 1 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71681__DJI_0142__000130.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71682__DJI_0142__000135.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71683__DJI_0142__000140.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71684__DJI_0142__000145.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71685__DJI_0142__000150.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71686__DJI_0142__000155.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71687__DJI_0142__000160.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71688__DJI_0142__000165.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71689__DJI_0142__000170.jpg: 11 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71691__DJI_0142__000180.jpg: 12 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71693__DJI_0142__000190.jpg: 12 duplicate labels removed
+train: New cache created: <REPO>/data/processed/tai/labels.cache
+WARNING ⚠️ val: Slow image access detected (ping: 16.5±4.4 ms, read: 99.3±74.4 MB/s, size: 2022.0 KB). Use local storage instead of remote/mounted storage for better performance. See https://docs.ultralytics.com/guides/model-training-tips/
+val: Scanning <REPO>/data/processed/tai/labels.cache... 400 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 400/400 39.9Mit/s 0.0s
+train: <REPO>/data/processed/uit/images/10273__DJI_0066__000110.jpg: 1 duplicate labels removed
+train: <REPO>/data/processed/uit/images/10275__DJI_0066__000120.jpg: 1 duplicate labels removed
+train: <REPO>/data/processed/uit/images/10276__DJI_0066__000125.jpg: 1 duplicate labels removed
+train: <REPO>/data/processed/uit/images/10277__DJI_0066__000130.jpg: 1 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71681__DJI_0142__000130.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71682__DJI_0142__000135.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71683__DJI_0142__000140.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71684__DJI_0142__000145.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71685__DJI_0142__000150.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71686__DJI_0142__000155.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71687__DJI_0142__000160.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71688__DJI_0142__000165.jpg: 4 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71689__DJI_0142__000170.jpg: 11 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71691__DJI_0142__000180.jpg: 12 duplicate labels removed
+train: <REPO>/data/processed/uit/images/71693__DJI_0142__000190.jpg: 12 duplicate labels removed
+optimizer: AdamW(lr=0.0001, momentum=0.937) with parameter groups 114 weight(decay=0.0), 126 weight(decay=0.0005), 126 bias(decay=0.0)
+Plotting labels to <REPO>/results/rev1/ft_runs/f0_freeze_backbone_seed2024/labels.jpg...
+Image sizes 960 train, 960 val
+Using 16 dataloader workers
+Logging results to <REPO>/results/rev1/ft_runs/f0_freeze_backbone_seed2024
+Starting training for 30 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       1/30      4.12G      2.298      1.784    0.00308        243        960: 100% ━━━━━━━━━━━━ 25/25 2.3it/s 10.7s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       2/30      4.15G      2.353      1.673   0.002869        220        960: 100% ━━━━━━━━━━━━ 25/25 12.2it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       3/30      4.18G      2.225      1.544   0.002819        185        960: 100% ━━━━━━━━━━━━ 25/25 13.3it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       4/30      4.18G      2.085      1.336   0.002369        146        960: 100% ━━━━━━━━━━━━ 25/25 13.1it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       5/30      4.18G      2.071      1.295   0.002494        169        960: 100% ━━━━━━━━━━━━ 25/25 12.8it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       6/30      4.54G      2.088      1.239   0.002296        277        960: 100% ━━━━━━━━━━━━ 25/25 12.8it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       7/30      4.54G      2.014      1.259   0.002398        130        960: 100% ━━━━━━━━━━━━ 25/25 13.1it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       8/30      4.57G       1.95      1.176   0.002294        227        960: 100% ━━━━━━━━━━━━ 25/25 12.7it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       9/30       4.6G      1.936      1.198   0.002335        316        960: 100% ━━━━━━━━━━━━ 25/25 12.8it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      10/30      4.62G      1.919       1.17   0.002211        291        960: 100% ━━━━━━━━━━━━ 25/25 12.6it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      11/30      4.62G      1.878      1.168   0.002147        242        960: 100% ━━━━━━━━━━━━ 25/25 13.1it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      12/30      4.62G      1.829      1.095   0.002003        137        960: 100% ━━━━━━━━━━━━ 25/25 12.7it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      13/30      4.62G      1.847      1.094   0.002023        168        960: 100% ━━━━━━━━━━━━ 25/25 12.3it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      14/30      4.63G      1.844      1.151    0.00206        219        960: 100% ━━━━━━━━━━━━ 25/25 13.1it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      15/30      4.63G       1.81       1.14   0.002116        473        960: 100% ━━━━━━━━━━━━ 25/25 13.3it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      16/30      4.63G      1.823       1.16   0.002189        257        960: 100% ━━━━━━━━━━━━ 25/25 12.7it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      17/30      4.63G      1.776      1.154   0.002199        342        960: 100% ━━━━━━━━━━━━ 25/25 13.5it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      18/30      4.63G      1.808      1.119   0.002068        299        960: 100% ━━━━━━━━━━━━ 25/25 13.5it/s 1.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      19/30      4.63G      1.778      1.128   0.002096        228        960: 100% ━━━━━━━━━━━━ 25/25 12.5it/s 2.0s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      20/30      4.63G      1.753      1.116   0.002082        201        960: 100% ━━━━━━━━━━━━ 25/25 13.1it/s 1.9s
+Closing dataloader mosaic
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      21/30      4.63G      1.667      1.108   0.002295         52        960: 100% ━━━━━━━━━━━━ 25/25 6.4it/s 3.9s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      22/30      4.63G      1.672      1.074   0.002095         52        960: 100% ━━━━━━━━━━━━ 25/25 13.7it/s 1.8s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      23/30      4.63G      1.659      1.102   0.002193         52        960: 100% ━━━━━━━━━━━━ 25/25 13.6it/s 1.8s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      24/30      4.63G       1.69      1.137   0.002236         61        960: 100% ━━━━━━━━━━━━ 25/25 14.3it/s 1.7s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      25/30      4.63G      1.714      1.145    0.00231         78        960: 100% ━━━━━━━━━━━━ 25/25 14.2it/s 1.8s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      26/30      4.63G      1.636      1.092    0.00223        195        960: 100% ━━━━━━━━━━━━ 25/25 13.9it/s 1.8s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      27/30      4.63G      1.684      1.079   0.002237        134        960: 100% ━━━━━━━━━━━━ 25/25 14.1it/s 1.8s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      28/30      4.63G      1.681      1.132   0.002239         44        960: 100% ━━━━━━━━━━━━ 25/25 13.8it/s 1.8s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      29/30      4.63G      1.675      1.053   0.002073        136        960: 100% ━━━━━━━━━━━━ 25/25 14.4it/s 1.7s
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      30/30      4.63G      1.612      1.068   0.002228        141        960: 100% ━━━━━━━━━━━━ 25/25 15.0it/s 1.7s
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 13/13 6.7it/s 1.9s
+                   all        400       6528      0.743      0.752      0.761        0.4
+
+30 epochs completed in 0.031 hours.
+Optimizer stripped from <REPO>/results/rev1/ft_runs/f0_freeze_backbone_seed2024/weights/last.pt, 20.3MB
+Optimizer stripped from <REPO>/results/rev1/ft_runs/f0_freeze_backbone_seed2024/weights/best.pt, 20.3MB
+
+Validating <REPO>/results/rev1/ft_runs/f0_freeze_backbone_seed2024/weights/best.pt...
+YOLO26s summary (fused): 122 layers, 9,468,276 parameters, 0 gradients, 20.5 GFLOPs
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 13/13 7.9it/s 1.6s
+                   all        400       6528      0.747      0.752      0.759        0.4
+Speed: 0.1ms preprocess, 0.5ms inference, 0.0ms loss, 0.1ms postprocess per image
+Results saved to <REPO>/results/rev1/ft_runs/f0_freeze_backbone_seed2024
+Ultralytics 8.4.67 🚀 Python-3.11.15 torch-2.6.0+cu126 CUDA:0 (NVIDIA GeForce RTX 4090, 24083MiB)
+YOLO26s summary (fused): 122 layers, 9,468,276 parameters, 0 gradients, 20.5 GFLOPs
+val: Fast image access ✅ (ping: 25.8±17.7 ms, read: 30.2±9.4 MB/s, size: 993.6 KB)
+val: Scanning <REPO>/data/processed/uit/labels.cache... 3000 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 3000/3000 314.6Mit/s 0.0s
+val: <REPO>/data/processed/uit/images/10177__DJI_0065__008655.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/11208__DJI_0067__010745.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/11378__DJI_0067__012525.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/11399__DJI_0067__012630.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/11401__DJI_0070__000000.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/12358__DJI_0070__005910.jpg: 13 duplicate labels removed
+val: <REPO>/data/processed/uit/images/12604__DJI_0070__007140.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/15047__DJI_0072__001465.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/15050__DJI_0072__001480.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/15064__DJI_0072__001550.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/15563__DJI_0072__004045.jpg: 15 duplicate labels removed
+val: <REPO>/data/processed/uit/images/15962__DJI_0072__006035.jpg: 25 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16002__DJI_0072__006235.jpg: 10 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16010__DJI_0072__006275.jpg: 23 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16021__DJI_0072__006330.jpg: 22 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16099__DJI_0072__006720.jpg: 11 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16167__DJI_0072__007060.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16218__DJI_0072__007315.jpg: 25 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16262__DJI_0072__007535.jpg: 43 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16295__DJI_0072__007700.jpg: 35 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16305__DJI_0072__007750.jpg: 35 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16318__DJI_0072__007815.jpg: 30 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16717__DJI_0073__003010.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16718__DJI_0073__003015.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16791__DJI_0073__003380.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16805__DJI_0073__003450.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16814__DJI_0073__003495.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/16816__DJI_0073__003505.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/17168__DJI_0073__005260.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/17183__DJI_0073__005335.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/17294__DJI_0073__005890.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/17439__DJI_0073__007465.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/17727__DJI_0073__008905.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/1827__50m_90d_morning_congkhuA_16_3__009290.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/18483__DJI_0075__001230.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/18529__DJI_0075__001460.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/1906__50m_90d_morning_congkhuA_16_3__009685.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/1912__50m_90d_morning_congkhuA_16_3__009715.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/20791__DJI_0076__002995.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/20821__DJI_0076__003145.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/20927__DJI_0076__003675.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/22316__DJI_0076__010610.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/22470__DJI_0076__011380.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/22477__DJI_0076__011415.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/22490__DJI_0076__011480.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/22544__DJI_0076__011750.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/22586__DJI_0076__011960.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23014__DJI_0076__014100.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23248__DJI_0076__015265.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23269__DJI_0076__015370.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23359__DJI_0076__015820.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23517__DJI_0076__016610.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23638__DJI_0076__017215.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23641__DJI_0076__017230.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23642__DJI_0076__017235.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23655__DJI_0076__017300.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23675__DJI_0076__017400.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23678__DJI_0076__017415.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23711__DJI_0076__017580.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23873__DJI_0076__018390.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23897__DJI_0076__018510.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/23899__DJI_0076__018520.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/2419__50m_90d_morning_congkhuA_22_3__004810.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/24593__DJI_0077__003775.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/24596__DJI_0077__003790.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/25488__DJI_0077__008670.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/25516__DJI_0077__008810.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/25641__DJI_0077__010720.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/2601__50m_90d_morning_congkhuA_22_3__005715.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/2603__50m_90d_morning_congkhuA_22_3__005725.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/2618__50m_90d_morning_congkhuA_22_3__005800.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/2626__50m_90d_morning_congkhuA_22_3__005840.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/2636__50m_90d_morning_congkhuA_22_3__005890.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/2669__50m_90d_morning_congkhuA_22_3__006055.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/27297__DJI_0078__006690.jpg: 10 duplicate labels removed
+val: <REPO>/data/processed/uit/images/27695__DJI_0078__008680.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/27699__DJI_0078__008700.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/27733__DJI_0078__008870.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/28007__DJI_0078__010235.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/28053__DJI_0078__010465.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/281__50m_90d_morning_congkhuA_16_3__001405.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/282__50m_90d_morning_congkhuA_16_3__001410.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/28538__DJI_0078__012890.jpg: 13 duplicate labels removed
+val: <REPO>/data/processed/uit/images/30993__DJI_0079__012510.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/31443__DJI_0079__015620.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/32133__DJI_0079__019695.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/32797__DJI_0079__023015.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/32987__DJI_0079__024045.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/33002__DJI_0079__024120.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/33011__DJI_0079__024165.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3362__50m_90d_morning_congkhuA_22_3__010145.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3370__50m_90d_morning_congkhuA_22_3__010185.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/33797__DJI_0080__000760.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/35255__DJI_0083-023__002160.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/35279__DJI_0083-023__002280.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3781__50m_90d_morning_congkhuA_31_3__001970.jpg: 13 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3782__50m_90d_morning_congkhuA_31_3__001975.jpg: 13 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3899__50m_90d_morning_congkhuA_31_3__002560.jpg: 12 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3916__50m_90d_morning_congkhuA_31_3__004570.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3921__50m_90d_morning_congkhuA_31_3__004595.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/39389__DJI_0084__003550.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3940__50m_90d_morning_congkhuA_31_3__004690.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/39488__DJI_0085-022__000470.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3963__50m_90d_morning_congkhuA_31_3__004805.jpg: 38 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3985__50m_90d_morning_congkhuA_31_3__004915.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/3995__50m_90d_morning_congkhuA_31_3__004965.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/40234__DJI_0085-022__006005.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/40568__DJI_0085-022__008020.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/40719__DJI_0085-022__009160.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/40836__DJI_0085-022__011845.jpg: 11 duplicate labels removed
+val: <REPO>/data/processed/uit/images/41068__DJI_0086__000250.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/41072__DJI_0086__000270.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/41102__DJI_0086__000420.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/4162__50m_90d_morning_congkhuA_31_3__007045.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/41662__DJI_0087-021__001855.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/41685__DJI_0087-021__002835.jpg: 13 duplicate labels removed
+val: <REPO>/data/processed/uit/images/41692__DJI_0087-021__002870.jpg: 24 duplicate labels removed
+val: <REPO>/data/processed/uit/images/41699__DJI_0087-021__002905.jpg: 24 duplicate labels removed
+val: <REPO>/data/processed/uit/images/41906__DJI_0087-021__003940.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/42295__DJI_0087-021__006720.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/425__50m_90d_morning_congkhuA_16_3__002125.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/42790__DJI_0087-021__011835.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/42791__DJI_0087-021__011840.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/42983__DJI_0087-021__013630.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/45491__DJI_0089-020__010650.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/454__50m_90d_morning_congkhuA_16_3__002270.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/45508__DJI_0089-020__010735.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/45560__DJI_0089-020__010995.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/456__50m_90d_morning_congkhuA_16_3__002280.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/46121__DJI_0089-020__017710.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/463__50m_90d_morning_congkhuA_16_3__002315.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/47107__DJI_0089-020__023840.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/47629__DJI_0090-035__003290.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/48914__DJI_0090-035__021180.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/48915__DJI_0090-035__021185.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/50281__DJI_0092-034__008965.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/50286__DJI_0092-034__008990.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/50480__DJI_0092-034__011520.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/50948__DJI_0092-034__016640.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52142__DJI_0093__001845.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52356__DJI_0094-033__000420.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52361__DJI_0094-033__000445.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52420__DJI_0094-033__000740.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52480__DJI_0094-033__001040.jpg: 9 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52543__DJI_0094-033__001355.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52575__DJI_0094-033__001515.jpg: 16 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52638__DJI_0094-033__001830.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52640__DJI_0094-033__001840.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52676__DJI_0094-033__002020.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52696__DJI_0094-033__002120.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/52720__DJI_0094-033__002240.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/53339__DJI_0094-033__010295.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/53361__DJI_0094-033__010405.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/53621__DJI_0094-033__012275.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/53632__DJI_0094-033__012330.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/53648__DJI_0094-033__012410.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/53825__DJI_0094-033__013295.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/54145__DJI_0094-033__017830.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/54214__DJI_0094-033__019175.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/54218__DJI_0094-033__019195.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/54466__DJI_0094-033__023735.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/54483__DJI_0094-033__023820.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/54597__DJI_0094-033__026480.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/5663__50m_90d_morning_ngatuanninh_16_3__002835.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/58578__DJI_0100__000175.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/58604__DJI_0100__000305.jpg: 7 duplicate labels removed
+val: <REPO>/data/processed/uit/images/58607__DJI_0100__000320.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/58786__DJI_0100__001705.jpg: 7 duplicate labels removed
+val: <REPO>/data/processed/uit/images/58787__DJI_0100__001710.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/58932__DJI_0100__004620.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59069__DJI_0100__005300.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59084__DJI_0100__005375.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59112__DJI_0100__005515.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59188__DJI_0100__006075.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59189__DJI_0100__006080.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59324__DJI_0100__006755.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/594__50m_90d_morning_congkhuA_16_3__002970.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59523__DJI_0100__008700.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59643__DJI_0100__010445.jpg: 11 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59657__DJI_0100__010905.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59665__DJI_0100__010945.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/59696__DJI_0100__011100.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/60023__DJI_0100__016705.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/60086__DJI_0101__000020.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/60243__DJI_0101__000805.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/60263__DJI_0101__000905.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/61328__DJI_0101__007035.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/61647__DJI_0101__008630.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/6223__50m_90d_morning_ngatuanninh_16_3__005800.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/63491__DJI_0101__022070.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/64248__DJI_0101__026635.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/65389__DJI_0104__000170.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/65533__DJI_0104__000890.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/66050__DJI_0104__003475.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/66791__DJI_0105__000390.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/67595__DJI_0105__012290.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/67600__DJI_0105__012315.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/69403__DJI_0105__021320.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/69807__DJI_0141__000160.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/69921__DJI_0141__000730.jpg: 50 duplicate labels removed
+val: <REPO>/data/processed/uit/images/69948__DJI_0141__000865.jpg: 37 duplicate labels removed
+val: <REPO>/data/processed/uit/images/7010__50m_90d_morning_ngatuanninh_16_3__009735.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/70182__DJI_0141__002035.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/70189__DJI_0141__002070.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/70391__DJI_0141__003080.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/70403__DJI_0141__003140.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/70924__DJI_0141__005740.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/72700__DJI_0143__005005.jpg: 33 duplicate labels removed
+val: <REPO>/data/processed/uit/images/72775__DJI_0143__005380.jpg: 14 duplicate labels removed
+val: <REPO>/data/processed/uit/images/72819__DJI_0143__005600.jpg: 7 duplicate labels removed
+val: <REPO>/data/processed/uit/images/72830__DJI_0143__005655.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/72851__DJI_0143__005760.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/72879__DJI_0143__005900.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/72893__DJI_0143__005970.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/73114__DJI_0143__007075.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/73131__DJI_0143__007160.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/73527__DJI_0143__009140.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/73554__DJI_0143__009275.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/73582__DJI_0143__009415.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/74062__DJI_0144__000720.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/751__50m_90d_morning_congkhuA_16_3__003755.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/761__50m_90d_morning_congkhuA_16_3__003805.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/76513__DJI_0144__013595.jpg: 7 duplicate labels removed
+val: <REPO>/data/processed/uit/images/77703__DJI_0146__010500.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/77712__DJI_0146__010545.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/77863__DJI_0146__011300.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/77918__DJI_0146__011575.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/77955__DJI_0146__011760.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78131__DJI_0146__012640.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78141__DJI_0146__012690.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78145__DJI_0146__012710.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78165__DJI_0146__012810.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78434__DJI_0146__014155.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78467__DJI_0146__014320.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78494__DJI_0146__014455.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78497__DJI_0146__014470.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78514__DJI_0146__014555.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78530__DJI_0146__014635.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/78601__DJI_0146__014985.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79257__DJI_0146__018265.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79274__DJI_0146__018350.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79287__DJI_0146__018415.jpg: 2 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79341__DJI_0146__018685.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79352__DJI_0146__018740.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79365__DJI_0146__018805.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79392__DJI_0146__018940.jpg: 14 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79424__DJI_0146__019100.jpg: 6 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79442__DJI_0146__019190.jpg: 3 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79493__DJI_0146__019445.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/79584__DJI_0146__019900.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/83__50m_90d_morning_congkhuA_16_3__000415.jpg: 1 duplicate labels removed
+val: <REPO>/data/processed/uit/images/878__50m_90d_morning_congkhuA_16_3__004390.jpg: 28 duplicate labels removed
+val: <REPO>/data/processed/uit/images/9034__50m_90d_morning_ngatuanninh_30_3__011195.jpg: 4 duplicate labels removed
+val: <REPO>/data/processed/uit/images/9042__50m_90d_morning_ngatuanninh_30_3__011235.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/9043__70m_90d_morning_ngatuanninh_4_3__000000.jpg: 5 duplicate labels removed
+val: <REPO>/data/processed/uit/images/9338__DJI_0065__001315.jpg: 2 duplicate labels removed
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 94/94 1.5s/it 2:20
+                   all       3000      37035      0.476      0.354      0.279      0.116
+Speed: 0.4ms preprocess, 1.7ms inference, 0.0ms loss, 0.0ms postprocess per image
+Ultralytics 8.4.67 🚀 Python-3.11.15 torch-2.6.0+cu126 CUDA:0 (NVIDIA GeForce RTX 4090, 24083MiB)
+YOLO26s summary (fused): 122 layers, 9,468,276 parameters, 0 gradients, 20.5 GFLOPs
+val: Fast image access ✅ (ping: 6.1±1.3 ms, read: 102.9±35.3 MB/s, size: 3062.8 KB)
+val: Scanning <REPO>/data/processed/tai/labels... 3000 images, 278 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 3000/3000 23.5it/s 2:08
+val: New cache created: <REPO>/data/processed/tai/labels.cache
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 94/94 1.1s/it 1:42
+                   all       3000      26431      0.603      0.698      0.671      0.352
+Speed: 0.3ms preprocess, 1.7ms inference, 0.0ms loss, 0.0ms postprocess per image
+2026-12-03 16:00:05,277 | INFO    | experiments | Saved <REPO>/results/rev1/ft_freeze_backbone/fold0_seed2024.json

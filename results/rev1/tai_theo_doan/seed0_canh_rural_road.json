@@ -1,0 +1,19 @@
+{
+ "seed": 0,
+ "group": "canh_rural_road",
+ "weights": "<REPO>/results/source/yolo26s_visdrone_seed0/weights/best.pt",
+ "imgsz": 960,
+ "map50": 0.9107194803890452,
+ "map50_95": 0.6626882496424704,
+ "ap50_per_class": {
+  "car": 0.9107194803890452
+ },
+ "ap50_95_per_class": {
+  "car": 0.6626882496424704
+ },
+ "n_instances_per_class": {
+  "car": 746
+ },
+ "n_images": 1292,
+ "seconds": 211.1
+}

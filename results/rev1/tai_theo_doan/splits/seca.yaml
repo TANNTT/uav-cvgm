@@ -1,0 +1,4 @@
+path: <REPO>/data/processed/tai
+names: {0: pedestrian, 1: bicycle, 2: motorcycle, 3: car, 4: van, 5: truck, 6: bus, 7: tricycle}
+train: <REPO>/results/rev1/tai_theo_doan/splits/seca.txt
+val: <REPO>/results/rev1/tai_theo_doan/splits/seca.txt
