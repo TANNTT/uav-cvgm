@@ -10,6 +10,7 @@ the revision runner imports them as published.
 |---|---|
 | `experiments/rev1_run.py` | Runner for every revision job (one call = one method on one (fold, seed) unit). |
 | `experiments/rev1_stats.py` | Statistics and tables: paired hierarchical bootstrap CI, Wilcoxon signed-rank with Holm correction, rank-biserial effect size, compute cost. |
+| `experiments/rev1_config_distance.py` | Distance of the selected configurations from the SPSA starting point (Discussion D), written to `results/rev1/tables/config_distance.md`. Added in tag rev1.1. |
 | `experiments/rev1_queue.sh`, `experiments/rev1_queue_dot2.sh` | Job queues of batch 1 and batch 2 as fixed before launch. |
 | `experiments/rev1_queue_py311.sh`, `experiments/rev1_queue_dot2_py311.sh` | The same job lists, launched in the project environment that produced every released result. |
 | `experiments/rev1_queue_hpo_lai_py311.sh`, `experiments/rev1_queue_hpo_lai_tiep2_py311.sh` | Re-runs of hyper-parameter search jobs (see "Re-runs"). |
