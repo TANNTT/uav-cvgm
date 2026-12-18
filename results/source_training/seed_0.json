@@ -2,5 +2,5 @@
   "epochs": 100,
   "map50": 0.0,
   "map5095": 0.0,
-  "weights": "/media/serverai/Data18TB/AI.Research/UAV_Traffic_Monitoring_code/results/source/yolo26s_visdrone_seed0/weights/best.pt"
+  "weights": "<REPO>/results/source/yolo26s_visdrone_seed0/weights/best.pt"
 }
