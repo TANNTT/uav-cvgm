@@ -22,6 +22,26 @@ the revision runner imports them as published.
 | `results/rev1/logs/` | One log per job launch, including the failed launches of 3 to 4 Dec and the stopped launch of 13 Dec. Logs of the misconfigured launch of 5 Dec are not released (see "Re-runs"). |
 | `results/source/*/results.csv`, `results/e3_full_finetune/*/results.csv`, `runs/detect/runs/**/results.csv` | Per-epoch training curves, kept only because the compute-cost table reads their wall-clock times. |
 
+## TPE with five start-up trials (tag rev1.2, 16 to 19 Dec 2026)
+
+Optuna's `TPESampler` draws its first `n_startup_trials` candidates at random (default 10). With the budget of ten
+trials used here, the TPE runs of the initial release (`results/e6_bayesian_opt`) and of the first revision runs
+(`results/rev1/tpe`) therefore sampled every candidate at random and never used the TPE model.
+All TPE runs were repeated with `n_startup_trials=5` (five random start-up trials, then five model-based proposals),
+method `tpe5` in `experiments/rev1_run.py`, on all 12 (fold, seed) units, with the same search space, budget,
+selection rule and final retraining. Results: `results/rev1/tpe5/`, logs: `results/rev1/logs/tpe5_f{f}s{s}.log`.
+Each result file records `tpe_n_startup_trials`. In the tables, `tpe5` is E6. The earlier runs are kept unchanged and
+reported as "Optuna random sampling" for reference only, outside every family of tests.
+The method `tpe` in `rev1_run.py` keeps its original behaviour, so the earlier runs remain reproducible.
+
+## Note on the field `per_class_map50` in the result files
+
+In the result files written by `experiments/rev1_run.py`, the field `per_class_map50` holds Ultralytics' `maps` array, i.e. per-class
+mAP@0.5:0.95, not per-class mAP@0.5, despite its name. For a class with no ground-truth box in the evaluated set,
+Ultralytics fills the entry with the overall mAP@0.5:0.95 (for TAI, which only has cars and motorcycles, all other
+classes show the same value). The field is not used in any table or figure of the paper. Per-class AP@0.5 of TAI in
+the paper comes from a separate evaluation that records `ap50_car` and `ap50_moto` explicitly.
+
 ## Units of analysis
 
 Twelve (fold, seed) units: folds 0 to 3, each with seeds 0, 42 and 2024.

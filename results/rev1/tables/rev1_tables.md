@@ -14,8 +14,9 @@
 | Detection-head-only FT | 12 | 31.1 +- 0.9 | 60.9 +- 8.6 | 29.9 / 31.4 / 31.5 / 31.4 | 59.0 / 50.8 / 61.7 / 72.3 | 5/12 / 4/12 |
 | Fixed augmentation (E4) | 12 | 32.4 +- 1.0 | 63.4 +- 9.0 | 32.2 / 31.3 / 32.6 / 33.7 | 65.5 / 49.7 / 65.5 / 72.8 | 12/12 / 7/12 |
 | Random search (E5) | 12 | 32.0 +- 1.2 | 63.7 +- 7.5 | 32.2 / 31.0 / 32.0 / 32.8 | 67.0 / 52.9 / 63.7 / 71.1 | 10/12 / 7/12 |
-| TPE, 8 parameters (E6) | 12 | 32.0 +- 1.0 | 61.5 +- 8.4 | 31.7 / 30.8 / 32.3 / 33.2 | 63.8 / 48.8 / 63.4 / 70.0 | 11/12 / 6/12 |
-| TPE, published 18-dim sampling | 3 | 31.3 +- 1.4 | 63.3 +- 5.1 | 31.3 / - / - / - | 63.3 / - / - / - | - |
+| TPE, 5 start-up trials (E6) | 12 | 31.7 +- 1.6 | 64.9 +- 8.3 | 31.4 / 30.4 / 31.5 / 33.7 | 67.2 / 52.5 / 67.7 / 72.0 | 8/12 / 9/12 |
+| Optuna random sampling (TPE defaults, 8 parameters) | 12 | 32.0 +- 1.0 | 61.5 +- 8.4 | 31.7 / 30.8 / 32.3 / 33.2 | 63.8 / 48.8 / 63.4 / 70.0 | 11/12 / 6/12 |
+| Optuna random sampling (TPE defaults, published 18-dim) | 3 | 31.3 +- 1.4 | 63.3 +- 5.1 | 31.3 / - / - / - | 63.3 / - / - / - | - |
 | CVGM | 12 | 32.2 +- 1.1 | 64.1 +- 7.0 | 32.2 / 31.2 / 31.8 / 33.5 | 65.9 / 53.6 / 65.4 / 71.6 | 12/12 / 8/12 |
 
 ## Each method vs zero-shot (family: all adaptation methods)
@@ -26,13 +27,13 @@
 | BN recal., 200 labelled images (fixed input) vs Zero-shot (E1) | uit | 12 | -6.96 | [-8.60, -5.37] | 0.000 | 0.006 | -1.00 | large |
 | BN recal., unlabelled test frames (test-time) vs Zero-shot (E1) | uit | 12 | -5.28 | [-5.62, -4.93] | 0.000 | 0.006 | -1.00 | large |
 | Full FT, published schedule (E3) vs Zero-shot (E1) | uit | 12 | -16.22 | [-19.72, -11.36] | 0.000 | 0.006 | -1.00 | large |
-| Full FT, short schedule vs Zero-shot (E1) | uit | 12 | -2.87 | [-5.15, +0.12] | 0.012 | 0.061 | -0.79 | large |
+| Full FT, short schedule vs Zero-shot (E1) | uit | 12 | -2.87 | [-5.15, +0.12] | 0.012 | 0.073 | -0.79 | large |
 | Frozen-backbone FT vs Zero-shot (E1) | uit | 12 | -0.57 | [-2.28, +1.74] | 0.677 | 1.000 | -0.15 | small |
 | Detection-head-only FT vs Zero-shot (E1) | uit | 12 | +0.15 | [-0.72, +1.17] | 0.850 | 1.000 | +0.08 | negligible |
 | Fixed augmentation (E4) vs Zero-shot (E1) | uit | 12 | +1.53 | [+1.07, +2.03] | 0.000 | 0.006 | +1.00 | large |
-| Random search (E5) vs Zero-shot (E1) | uit | 12 | +1.08 | [+0.42, +1.71] | 0.007 | 0.041 | +0.85 | large |
-| TPE, 8 parameters (E6) vs Zero-shot (E1) | uit | 12 | +1.11 | [+0.67, +1.52] | 0.001 | 0.007 | +0.97 | large |
-| TPE, published 18-dim sampling vs Zero-shot (E1) | uit | 3 | +0.74 | [-1.16, +2.39] | 0.750 | 1.000 | +0.33 | medium |
+| Random search (E5) vs Zero-shot (E1) | uit | 12 | +1.08 | [+0.42, +1.71] | 0.007 | 0.048 | +0.85 | large |
+| TPE, 5 start-up trials (E6) vs Zero-shot (E1) | uit | 12 | +0.83 | [-0.07, +1.76] | 0.151 | 0.757 | +0.49 | medium |
+| Optuna random sampling (TPE defaults, published 18-dim) vs Zero-shot (E1) | uit | 3 | +0.74 | [-1.16, +2.39] | 0.750 | 1.000 | +0.33 | medium |
 | CVGM vs Zero-shot (E1) | uit | 12 | +1.27 | [+0.62, +1.89] | 0.000 | 0.006 | +1.00 | large |
 | BN recal., published E2 (stretched input) vs Zero-shot (E1) | tai | 3 | -5.73 | [-8.29, -1.18] | 0.250 | 1.000 | -1.00 | large |
 | BN recal., 200 labelled images (fixed input) vs Zero-shot (E1) | tai | 12 | -0.30 | [-3.42, +2.63] | 0.970 | 1.000 | +0.03 | negligible |
@@ -43,20 +44,52 @@
 | Detection-head-only FT vs Zero-shot (E1) | tai | 12 | -2.21 | [-4.66, +0.58] | 0.034 | 0.342 | -0.69 | large |
 | Fixed augmentation (E4) vs Zero-shot (E1) | tai | 12 | +0.23 | [-2.33, +2.47] | 0.733 | 1.000 | +0.13 | small |
 | Random search (E5) vs Zero-shot (E1) | tai | 12 | +0.53 | [-2.22, +2.99] | 0.677 | 1.000 | +0.15 | small |
-| TPE, 8 parameters (E6) vs Zero-shot (E1) | tai | 12 | -1.64 | [-3.92, +0.38] | 0.233 | 1.000 | -0.41 | medium |
-| TPE, published 18-dim sampling vs Zero-shot (E1) | tai | 3 | -0.96 | [-2.26, +1.36] | 0.500 | 1.000 | -0.67 | large |
+| TPE, 5 start-up trials (E6) vs Zero-shot (E1) | tai | 12 | +1.71 | [-0.87, +3.91] | 0.151 | 1.000 | +0.49 | medium |
+| Optuna random sampling (TPE defaults, published 18-dim) vs Zero-shot (E1) | tai | 3 | -0.96 | [-2.26, +1.36] | 0.500 | 1.000 | -0.67 | large |
 | CVGM vs Zero-shot (E1) | tai | 12 | +0.96 | [-0.79, +2.96] | 0.301 | 1.000 | +0.36 | medium |
+
+## Sensitivity: each method vs zero-shot without the two fold-0 reference rows
+
+| Comparison | Domain | n | Mean diff (pp) | 95% CI (hier. bootstrap) | Wilcoxon p | Holm p | r (rank-biserial) | Effect |
+|---|---|---|---|---|---|---|---|---|
+| BN recal., 200 labelled images (fixed input) vs Zero-shot (E1) | uit | 12 | -6.96 | [-8.60, -5.37] | 0.000 | 0.005 | -1.00 | large |
+| BN recal., unlabelled test frames (test-time) vs Zero-shot (E1) | uit | 12 | -5.28 | [-5.62, -4.93] | 0.000 | 0.005 | -1.00 | large |
+| Full FT, published schedule (E3) vs Zero-shot (E1) | uit | 12 | -16.22 | [-19.72, -11.36] | 0.000 | 0.005 | -1.00 | large |
+| Full FT, short schedule vs Zero-shot (E1) | uit | 12 | -2.87 | [-5.15, +0.12] | 0.012 | 0.049 | -0.79 | large |
+| Frozen-backbone FT vs Zero-shot (E1) | uit | 12 | -0.57 | [-2.28, +1.74] | 0.677 | 1.000 | -0.15 | small |
+| Detection-head-only FT vs Zero-shot (E1) | uit | 12 | +0.15 | [-0.72, +1.17] | 0.850 | 1.000 | +0.08 | negligible |
+| Fixed augmentation (E4) vs Zero-shot (E1) | uit | 12 | +1.53 | [+1.07, +2.03] | 0.000 | 0.005 | +1.00 | large |
+| Random search (E5) vs Zero-shot (E1) | uit | 12 | +1.08 | [+0.42, +1.71] | 0.007 | 0.034 | +0.85 | large |
+| TPE, 5 start-up trials (E6) vs Zero-shot (E1) | uit | 12 | +0.83 | [-0.07, +1.76] | 0.151 | 0.454 | +0.49 | medium |
+| CVGM vs Zero-shot (E1) | uit | 12 | +1.27 | [+0.62, +1.89] | 0.000 | 0.005 | +1.00 | large |
+| BN recal., 200 labelled images (fixed input) vs Zero-shot (E1) | tai | 12 | -0.30 | [-3.42, +2.63] | 0.970 | 1.000 | +0.03 | negligible |
+| BN recal., unlabelled test frames (test-time) vs Zero-shot (E1) | tai | 12 | +2.42 | [+0.60, +4.13] | 0.021 | 0.189 | +0.74 | large |
+| Full FT, published schedule (E3) vs Zero-shot (E1) | tai | 12 | -34.53 | [-43.27, -26.31] | 0.000 | 0.005 | -1.00 | large |
+| Full FT, short schedule vs Zero-shot (E1) | tai | 12 | -1.51 | [-7.42, +7.02] | 0.470 | 1.000 | -0.26 | small |
+| Frozen-backbone FT vs Zero-shot (E1) | tai | 12 | +3.26 | [-0.41, +8.16] | 0.077 | 0.540 | +0.59 | large |
+| Detection-head-only FT vs Zero-shot (E1) | tai | 12 | -2.21 | [-4.66, +0.58] | 0.034 | 0.273 | -0.69 | large |
+| Fixed augmentation (E4) vs Zero-shot (E1) | tai | 12 | +0.23 | [-2.33, +2.47] | 0.733 | 1.000 | +0.13 | small |
+| Random search (E5) vs Zero-shot (E1) | tai | 12 | +0.53 | [-2.22, +2.99] | 0.677 | 1.000 | +0.15 | small |
+| TPE, 5 start-up trials (E6) vs Zero-shot (E1) | tai | 12 | +1.71 | [-0.87, +3.91] | 0.151 | 0.908 | +0.49 | medium |
+| CVGM vs Zero-shot (E1) | tai | 12 | +0.96 | [-0.79, +2.96] | 0.301 | 1.000 | +0.36 | medium |
+
+## Reference only: Optuna random sampling vs zero-shot (not in any family)
+
+| Comparison | Domain | n | Mean diff (pp) | 95% CI (hier. bootstrap) | Wilcoxon p | Holm p | r (rank-biserial) | Effect |
+|---|---|---|---|---|---|---|---|---|
+| Optuna random sampling (TPE defaults, 8 parameters) vs Zero-shot (E1) | uit | 12 | +1.11 | [+0.67, +1.52] | 0.001 | 0.001 | +0.97 | large |
+| Optuna random sampling (TPE defaults, 8 parameters) vs Zero-shot (E1) | tai | 12 | -1.64 | [-3.92, +0.38] | 0.233 | 0.233 | -0.41 | medium |
 
 ## CVGM vs other training-policy methods (family: training policy)
 
 | Comparison | Domain | n | Mean diff (pp) | 95% CI (hier. bootstrap) | Wilcoxon p | Holm p | r (rank-biserial) | Effect |
 |---|---|---|---|---|---|---|---|---|
-| CVGM vs Fixed augmentation (E4) | uit | 12 | -0.26 | [-0.72, +0.22] | 0.339 | 1.000 | -0.33 | medium |
-| CVGM vs Random search (E5) | uit | 12 | +0.19 | [-0.54, +0.83] | 0.519 | 1.000 | +0.23 | small |
-| CVGM vs TPE, 8 parameters (E6) | uit | 12 | +0.16 | [-0.45, +0.73] | 0.677 | 1.000 | +0.15 | small |
+| CVGM vs Fixed augmentation (E4) | uit | 12 | -0.26 | [-0.72, +0.22] | 0.339 | 0.904 | -0.33 | medium |
+| CVGM vs Random search (E5) | uit | 12 | +0.19 | [-0.54, +0.83] | 0.519 | 0.904 | +0.23 | small |
+| CVGM vs TPE, 5 start-up trials (E6) | uit | 12 | +0.44 | [-0.36, +1.26] | 0.301 | 0.904 | +0.36 | medium |
 | CVGM vs Fixed augmentation (E4) | tai | 12 | +0.73 | [-1.09, +2.96] | 0.622 | 1.000 | +0.18 | small |
 | CVGM vs Random search (E5) | tai | 12 | +0.43 | [-1.68, +2.45] | 0.850 | 1.000 | +0.08 | negligible |
-| CVGM vs TPE, 8 parameters (E6) | tai | 12 | +2.60 | [+0.42, +4.68] | 0.027 | 0.081 | +0.72 | large |
+| CVGM vs TPE, 5 start-up trials (E6) | tai | 12 | -0.75 | [-2.81, +1.60] | 0.519 | 1.000 | -0.23 | small |
 
 ## CVGM vs weight-based methods (family: weight based)
 
@@ -92,8 +125,8 @@
 
 ## Validation score of the selected configuration vs test score (R2-5)
 
-Pooled Spearman rho = -0.66 (p = 0.000, n = 39 selected configurations; pooled across folds, so it mixes fold difficulty with selection quality).
-Within-unit Spearman (CVGM, RS, TPE ranked inside each (fold, seed)): mean rho = +0.17 over 12 units. Values near 0 mean a better validation score does not pick a better test model.
+Pooled Spearman rho = -0.67 (p = 0.000, n = 36 selected configurations; pooled across folds, so it mixes fold difficulty with selection quality).
+Within-unit Spearman (CVGM, RS, TPE ranked inside each (fold, seed)): mean rho = -0.12 over 12 units. Values near 0 mean a better validation score does not pick a better test model.
 
 | Method | Fold | Seed | Val mAP@0.5 | Mean test mAP@0.5 |
 |---|---|---|---|---|
@@ -121,21 +154,18 @@ Within-unit Spearman (CVGM, RS, TPE ranked inside each (fold, seed)): mean rho =
 | Random search (E5) | 3 | 0 | 23.9 | 51.1 |
 | Random search (E5) | 3 | 42 | 22.7 | 51.4 |
 | Random search (E5) | 3 | 2024 | 23.0 | 53.3 |
-| TPE, 8 parameters (E6) | 0 | 0 | 35.3 | 47.0 |
-| TPE, 8 parameters (E6) | 0 | 42 | 45.7 | 46.5 |
-| TPE, 8 parameters (E6) | 0 | 2024 | 41.9 | 49.7 |
-| TPE, 8 parameters (E6) | 1 | 0 | 40.5 | 39.3 |
-| TPE, 8 parameters (E6) | 1 | 42 | 45.1 | 40.2 |
-| TPE, 8 parameters (E6) | 1 | 2024 | 45.3 | 39.9 |
-| TPE, 8 parameters (E6) | 2 | 0 | 29.3 | 46.7 |
-| TPE, 8 parameters (E6) | 2 | 42 | 28.9 | 48.9 |
-| TPE, 8 parameters (E6) | 2 | 2024 | 29.1 | 47.9 |
-| TPE, 8 parameters (E6) | 3 | 0 | 23.3 | 50.3 |
-| TPE, 8 parameters (E6) | 3 | 42 | 22.3 | 51.1 |
-| TPE, 8 parameters (E6) | 3 | 2024 | 23.4 | 53.5 |
-| TPE, published 18-dim sampling | 0 | 0 | 40.0 | 43.9 |
-| TPE, published 18-dim sampling | 0 | 42 | 43.7 | 47.7 |
-| TPE, published 18-dim sampling | 0 | 2024 | 38.4 | 50.3 |
+| TPE, 5 start-up trials (E6) | 0 | 0 | 39.4 | 47.4 |
+| TPE, 5 start-up trials (E6) | 0 | 42 | 44.7 | 49.9 |
+| TPE, 5 start-up trials (E6) | 0 | 2024 | 40.3 | 50.7 |
+| TPE, 5 start-up trials (E6) | 1 | 0 | 40.3 | 40.3 |
+| TPE, 5 start-up trials (E6) | 1 | 42 | 44.9 | 43.4 |
+| TPE, 5 start-up trials (E6) | 1 | 2024 | 45.3 | 40.7 |
+| TPE, 5 start-up trials (E6) | 2 | 0 | 29.3 | 49.7 |
+| TPE, 5 start-up trials (E6) | 2 | 42 | 29.8 | 51.3 |
+| TPE, 5 start-up trials (E6) | 2 | 2024 | 29.1 | 47.9 |
+| TPE, 5 start-up trials (E6) | 3 | 0 | 23.3 | 50.3 |
+| TPE, 5 start-up trials (E6) | 3 | 42 | 22.2 | 54.7 |
+| TPE, 5 start-up trials (E6) | 3 | 2024 | 23.4 | 53.5 |
 
 ## Compute per (fold, seed) unit (R1-8, R2-6, R2-11)
 
@@ -145,7 +175,7 @@ Shared source model W* (100 epochs from COCO): 1.54 h wall-clock on 2x RTX 4090.
 |---|---|---|---|---|
 | CVGM (search + final 100-epoch retrain) | 4.22 | yes | 5.76 | 11.5 |
 | Random search (E5) (search + final 100-epoch retrain) | 4.20 | yes | 5.74 | 11.5 |
-| TPE, 8 parameters (E6) (search + final 100-epoch retrain) | 4.83 | yes | 6.37 | 12.7 |
+| TPE, 5 start-up trials (E6) (search + final 100-epoch retrain) | 4.46 | yes | 6.00 | 12.0 |
 | Fixed augmentation (E4) (100-epoch retrain from COCO) | 1.88 | no | 1.88 | 3.8 |
 | Full FT, published schedule (E3) | 2.31 | yes | 3.85 | 7.7 |
 | Full FT, short schedule | 0.08 | yes | 1.62 | 3.2 |

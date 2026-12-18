@@ -7,7 +7,9 @@ Adds, on top of the original protocol (fold 0 = the published split):
   * parameter-efficient and short fine-tuning baselines (R1-3, R2-8),
   * BN recalibration with Ultralytics-style letterboxing, on the 200 labelled
     images and on the unlabelled test frames (R1-4),
-  * wall-clock timing of every job (R1-8, R2-6, R2-11).
+  * wall-clock timing of every job (R1-8, R2-6, R2-11),
+  * "tpe5" (16 Dec 2026): TPE with n_startup_trials=5. With Optuna's default of 10 start-up
+    trials and a budget of 10 trials, "tpe" samples every candidate at random.
 
 Run from the project root, e.g.
     python experiments/rev1_run.py folds
@@ -201,7 +203,7 @@ def run_hpo(method: str, k: int, seed: int, n: int | None):
             history.append({"trial": t, "v_val": v, "config": hp.as_dict()})
             if v < best_v:
                 best_v, best_hp = v, hp
-    elif method == "tpe":
+    elif method in ("tpe", "tpe5"):
         import optuna
 
         def objective(trial):
@@ -216,7 +218,8 @@ def run_hpo(method: str, k: int, seed: int, n: int | None):
             return v
 
         study = optuna.create_study(direction="minimize",
-                                    sampler=optuna.samplers.TPESampler(seed=seed))
+                                    sampler=optuna.samplers.TPESampler(
+                                        seed=seed, n_startup_trials=5 if method == "tpe5" else 10))
         study.optimize(objective, n_trials=n_trials)
         best_hp = ss8.from_normalized(ss8.to_normalized(study.best_params))
         best_v = float(study.best_value)
@@ -232,7 +235,8 @@ def run_hpo(method: str, k: int, seed: int, n: int | None):
         targets = C.evaluate_on_targets(w, seed, split="test")
     _save(_out(method, k, seed, n), {
         "method": method, "fold": k, "seed": seed, "n_val_per_domain": n or 200,
-        "search_space": ss8.names, "best_config": best_hp.as_dict(), "best_v_val": best_v,
+        "search_space": ss8.names,
+        "tpe_n_startup_trials": ({"tpe": 10, "tpe5": 5}.get(method)), "best_config": best_hp.as_dict(), "best_v_val": best_v,
         "val_map50_selected": 1.0 - best_v, "n_inner_runs": evaluate.counter["runs"],
         "inner_epochs_total": evaluate.counter["epochs"], "final_source_epochs": C.source_epochs(),
         "history": history, "targets": targets,
@@ -404,7 +408,7 @@ def main():
         p.add_argument("--seed", type=int, required=True)
         p.add_argument("--force", action="store_true")
         if name == "hpo":
-            p.add_argument("--method", choices=["cvgm", "rs", "tpe"], required=True)
+            p.add_argument("--method", choices=["cvgm", "rs", "tpe", "tpe5"], required=True)
             p.add_argument("--n-per-domain", type=int, default=None, choices=[50, 100])
         if name == "ft":
             p.add_argument("--mode", choices=["e3", "full_short", "freeze_backbone", "head_only"],
