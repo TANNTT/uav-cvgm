@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Training-Policy versus Weight-Based Adaptation for Cross-Geographical Vehicle Detection from Unmanned Aerial Vehicles"
-version: 1.1.0
-date-released: 2026-12-15
+version: 1.3.0
+date-released: 2026-12-20
 authors:
   - family-names: Nguyen
     given-names: Thi-Thanh-Tan

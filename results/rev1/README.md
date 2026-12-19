@@ -34,6 +34,24 @@ Each result file records `tpe_n_startup_trials`. In the tables, `tpe5` is E6. Th
 reported as "Optuna random sampling" for reference only, outside every family of tests.
 The method `tpe` in `rev1_run.py` keeps its original behaviour, so the earlier runs remain reproducible.
 
+## Optimizer and learning rate (tag rev1.3, 19 Dec 2026)
+
+All training runs on VisDrone call the stock Ultralytics 8.4.67 trainer without an `optimizer` argument, so the
+default `optimizer=auto` applies. This setting ignores the `lr0` value passed to the trainer and chooses the
+optimizer and learning rate from the number of training iterations. The released job logs of every revision run
+record this ("optimizer: 'optimizer=auto' found, ignoring 'lr0=...'"), and the per-epoch training curves
+(results.csv) show it for the source models, E4 and the fold-0 runs of the original protocol: AdamW with lr 8.33e-4 in every 12-epoch inner run and
+MuSGD with lr 0.01 in every 100-epoch run (source models, final retraining of CVGM, random search and TPE, and E4).
+E3 also uses MuSGD with lr 0.01. The short fine-tuning baselines set `optimizer=AdamW, lr0=1e-4` explicitly and are
+not affected. The learning rate is therefore sampled and recorded by every search strategy (field `best_config.lr`)
+but has no effect on training, and only the seven augmentation parameters vary. Each parameter is sampled
+separately and lr0 does not affect the validation scores (uniform draws in random search, independent univariate
+estimators in Optuna's TPESampler with its default `multivariate=False`, and in SPSA independent +/-1 perturbations
+with coordinate-wise updates and clipping and a probe selection that uses only the validation scores), so the seven augmentation parameters are
+searched as they would be without the eighth, apart from the random-number stream. `rev1_config_distance.py`
+now reports distances both in the 8-dim sampled space (as in rev1.2) and in the 7-dim augmentation space, which
+the revised paper uses. No result file and no other table changes.
+
 ## Note on the field `per_class_map50` in the result files
 
 In the result files written by `experiments/rev1_run.py`, the field `per_class_map50` holds Ultralytics' `maps` array, i.e. per-class
@@ -104,7 +122,9 @@ Some jobs were launched more than once. This is the complete list.
   No unit is dropped after seeing results. A failed job is re-run with the same parameters and reported in the paper.
 * Estimated GPU time: about 3.1 days after batch 1.
 
-After this plan was fixed, `rev1_stats.py` changed in two ways only: a descriptive column
-(number of units above zero-shot) was added to the main table, and the GPU-hour count of methods
-that reuse the source model now charges the source model's two GPUs. The comparison families,
-tests and correction are unchanged.
+After this plan was fixed, `rev1_stats.py` changed in three ways: a descriptive column
+(number of units above zero-shot) was added to the main table, the GPU-hour count of methods
+that reuse the source model now charges the source model's two GPUs, and (tag rev1.2, 16 Dec 2026)
+the TPE runs with five start-up trials (`tpe5`) replaced the earlier TPE runs in the family
+"each method vs zero-shot", while the earlier runs are reported for reference outside every family
+(see "TPE with five start-up trials" above). The tests and the correction are unchanged.

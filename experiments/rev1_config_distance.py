@@ -52,24 +52,32 @@ def result_file(original: str | None, revision: str, fold: int, seed: int) -> Pa
 
 
 def main() -> None:
+    # rev1.3 (19 Dec 2026): the trainer was called with optimizer=auto, which ignores lr0, so only the seven
+    # augmentation parameters take effect. Distances are reported in the 8-dim sampled space (as in rev1.2)
+    # and in the 7-dim space of the effective augmentation parameters (lr removed), which the paper uses.
+    aug = [k for k, n in enumerate(BOUNDS) if n != "lr"]
     z_start = normalize(START)
     lines = ["# Distance of selected configurations from the SPSA starting point",
              "",
              "Euclidean distance in the normalized space of Table 1, mean over the 12 (fold, seed) units.",
+             "8-dim: all sampled parameters (as in tag rev1.2). 7-dim: the seven augmentation parameters only.",
+             "The learning rate lr0 was sampled but not used by the trainer (optimizer=auto), see results/rev1/README.md.",
              "",
-             "| Configurations | n | Mean distance to starting point |",
-             "|---|---|---|"]
+             "| Configurations | n | Mean distance, 8-dim sampled space | Mean distance, 7-dim augmentation space |",
+             "|---|---|---|---|"]
     for method, (original, revision) in SOURCES.items():
-        dists = []
+        d8, d7 = [], []
         for f in FOLDS:
             for s in SEEDS:
                 cfg = json.loads(result_file(original, revision, f, s).read_text(encoding="utf-8"))["best_config"]
-                dists.append(float(np.linalg.norm(normalize(cfg) - z_start)))
-        lines.append(f"| {method} | {len(dists)} | {np.mean(dists):.2f} (SD {np.std(dists, ddof=1):.2f}) |")
+                z = normalize(cfg) - z_start
+                d8.append(float(np.linalg.norm(z))); d7.append(float(np.linalg.norm(z[aug])))
+        lines.append(f"| {method} | {len(d8)} | {np.mean(d8):.2f} (SD {np.std(d8, ddof=1):.2f}) | {np.mean(d7):.2f} (SD {np.std(d7, ddof=1):.2f}) |")
     uniform = np.random.default_rng(0).uniform(size=(100_000, len(BOUNDS)))
-    du = np.linalg.norm(uniform - z_start, axis=1)
-    lines.append(f"| Uniformly drawn points | 100000 | {du.mean():.2f} (SD {du.std(ddof=1):.2f}) |")
-    lines.append(f"| Fixed policy (E4) | 1 | {np.linalg.norm(normalize(E4) - z_start):.2f} |")
+    du8 = np.linalg.norm(uniform - z_start, axis=1); du7 = np.linalg.norm((uniform - z_start)[:, aug], axis=1)
+    lines.append(f"| Uniformly drawn points | 100000 | {du8.mean():.2f} (SD {du8.std(ddof=1):.2f}) | {du7.mean():.2f} (SD {du7.std(ddof=1):.2f}) |")
+    ze = normalize(E4) - z_start
+    lines.append(f"| Fixed policy (E4) | 1 | {np.linalg.norm(ze):.2f} | {np.linalg.norm(ze[aug]):.2f} |")
     out = ROOT / "results" / "rev1" / "tables" / "config_distance.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))

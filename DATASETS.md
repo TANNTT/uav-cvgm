@@ -50,7 +50,7 @@ Expected under `raw.uit.root`:
 
 | Item | Detail |
 |------|--------|
-| Role | Target domain 2 — Spanish roundabouts |
+| Role | Target domain 2 — Spanish road traffic (roundabouts, an urban intersection, regional and rural roads) |
 | Format | Per-sequence folders `sec1`…`secc` with `.png` + YOLO `.txt` |
 | Classes in raw data | Only ids `{0, 1}` — we map `0→car`, `1→motorcycle` (see `configs/class_mapping.yaml`) |
 | License | Follow the TAI dataset license from the original publication |
