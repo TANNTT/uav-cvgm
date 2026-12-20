@@ -50,7 +50,8 @@ estimators in Optuna's TPESampler with its default `multivariate=False`, and in 
 with coordinate-wise updates and clipping and a probe selection that uses only the validation scores), so the seven augmentation parameters are
 searched as they would be without the eighth, apart from the random-number stream. `rev1_config_distance.py`
 now reports distances both in the 8-dim sampled space (as in rev1.2) and in the 7-dim augmentation space, which
-the revised paper uses. No result file and no other table changes.
+the revised paper uses. No result value and no other table changes (the cleanup commit 7da1ea784, included
+in this tag, only masked local paths in the `weights` field of the result files).
 
 ## Note on the field `per_class_map50` in the result files
 
